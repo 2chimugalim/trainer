@@ -256,6 +256,50 @@ a.lnk{color:var(--ink)}
 .plogo{height:28px;width:auto}
 .phead b{display:block;font-size:1.25em;line-height:1.2}
 .phead span{color:var(--muted);font-size:.85em}
+.phead>div:nth-child(2){flex:1 1 auto;min-width:0}
+.ppage.pfxp{position:relative}
+.pnum{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:.8em;color:var(--muted)}
+.ppage.ptitle{font-size:10.5pt;line-height:1.4}
+.pthead{display:flex;align-items:center;gap:16px;padding-bottom:5mm;border-bottom:2px solid #141412}
+.pthead .ptlogo{width:24mm;height:24mm;display:block;flex:none}
+.pthead>div{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:3px}
+.pthead>div span{font-size:.95em}
+.pthead b{font-size:1.4em;letter-spacing:.01em}
+.ptname{font-size:1.75em;letter-spacing:.06em;margin:9mm 0 6mm;text-align:center;line-height:1.1}
+.ptinfo,.ptscore{border-collapse:separate;border-spacing:0;width:100%}
+.ptinfo th,.ptinfo td{text-align:left;vertical-align:middle;padding:0 12px;height:9.5mm}
+.ptinfo th{width:32%;font-weight:700}
+.ptplot{margin:5mm 0 0}
+.ptsec{font-size:1.1em;margin:7mm 0 3mm}
+.ptlist{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:4px}
+.ptlist li::marker{color:#5E5D57}
+.ptbot{margin-top:auto}
+.ptscore{table-layout:fixed;text-align:center}
+.ptscore th,.ptscore td{padding:0 2px;vertical-align:middle;font-variant-numeric:tabular-nums}
+.ptscore th{font-weight:700;font-size:.9em;line-height:1.15}
+.ptscore .c0{width:13%}.ptscore .c1{width:10%}.ptscore .c2{width:12%}.ptscore .c3{width:11%}
+.ptscore tr.ph1 th{height:7mm}.ptscore tr.ph2 th{height:7mm}.ptscore tr.pmx td,.ptscore tr.pmx th{height:8mm}
+.ptscore tr.pts td,.ptscore tr.pts th{height:14mm}
+.ptscore .rl{text-align:left;padding-left:10px}
+.ptsign{display:flex;align-items:flex-end;gap:8px;margin-top:9mm;white-space:nowrap}
+.ptsign .pline{flex:1 1 auto;height:1.3em;border-bottom:1px solid #141412}
+.ptsign .ptgap{flex:0 0 14mm}
+/* сетка тонких линий, подписи слева на светлом фоне; номер варианта и дата — полосой под заголовком */
+.ptinfo,.ptscore{border-top:1px solid #141412;border-left:1px solid #141412}
+.ptinfo th,.ptinfo td,.ptscore th,.ptscore td{border-right:1px solid #141412;border-bottom:1px solid #141412}
+.ptinfo th{background:#F4F3EE}
+.ptscore tr.ph1 th,.ptscore tr.ph2 th{background:#EEEDE7}
+.ptscore .tot{font-weight:700}
+.ptstrip{display:flex;gap:8mm;align-items:flex-end;margin:0 0 5mm}
+.ptstrip>div{display:flex;align-items:flex-end;gap:10px}
+.ptstrip>div:last-child{margin-left:auto}
+.ptstrip .ptl{font-weight:700}
+.ptstrip .ptbig{font-size:1.5em;font-weight:700;letter-spacing:.04em;border:2px solid #141412;border-radius:4px;padding:2px 12px;font-variant-numeric:tabular-nums}
+.ptstrip .pline{width:40mm;height:1.3em;border-bottom:1px solid #141412}
+@media (max-width:700px){.phead{flex-wrap:wrap}.phead .phr{margin-left:auto}}
+.phead .phr{flex:none;align-self:flex-end;display:flex;gap:6px;align-items:flex-end;white-space:nowrap}
+.phead .phr .pline{flex:none;display:inline-block;width:30mm}
+.phead .phr .pvno{color:var(--ink);font-size:1.3em}
 /* две колонки — сеткой, а не CSS-колонками: при печати CSS-колонки могут разрезать строку формулы по границе листа */
 .cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
 .cblk{break-inside:avoid;margin:0 0 14px}
@@ -279,6 +323,7 @@ a.lnk{color:var(--ink)}
 .prule{font-size:.85em;color:var(--muted);margin:0 0 4px}
 .psec{margin:14px 0 4px;font-size:.85em;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
 .ptask{break-inside:avoid;padding:9px 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.phead+.ptask{border-top:0}
 .ptask svg.plot{max-width:250px}
 /* задача с графиком (A6): график слева, поля ответов справа — так часть A помещается на один лист */
 .ptask:has(svg.plot){grid-template-columns:auto 1fr;align-items:center}
@@ -293,11 +338,52 @@ a.lnk{color:var(--ink)}
 .pkey{border-collapse:collapse;width:100%;font-size:.92em;margin-bottom:6px}
 .pkey td{border-top:1px solid var(--line);padding:5px 8px;vertical-align:top}
 .pkey td:first-child{font-weight:700;width:3em}
+.proll{border-collapse:collapse;width:100%;font-size:.95em}
+.proll th{text-align:left;font-weight:600;font-size:.85em;color:var(--muted);padding:0 8px 4px;border-bottom:1.5px solid var(--ink)}
+.proll td{border-bottom:1px solid var(--line);padding:0 8px;height:9.5mm;vertical-align:middle}
+.proll td:first-child{width:2em;color:var(--muted)}
+.proll td:nth-child(2){width:9.5em;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.proll td.ps{width:9em}
+.prsign{margin-top:8mm}
+.prsign .pline.s{flex:0 0 50mm}
+.prsign .prgap{flex:1 1 auto}
+.prsign .prt{font-weight:500}
 .psol{color:var(--muted);font-size:.88em;margin-top:2px}
 .pmini{display:flex;gap:8px;align-items:flex-end;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:6px}
 .pmini span:not(.pline){font-weight:400;margin-left:auto}
 .pmini .pline{flex:0 1 220px}
-@media (max-width:700px){.cs{grid-template-columns:minmax(0,1fr)}.ppage{padding:16px 14px}.psheet{font-size:14px}}
+/* лист для «Скачать PDF»: вне экрана, ровно A4 (794 × 1123 px), поля 12 мм; размеры как при печати и на телефоне тоже */
+.psheet.pdfgen{position:absolute;left:-10000px;top:0;width:794px;display:block;font-size:10pt;gap:0}
+.pdfgen .ppage{width:794px;min-height:1123px;padding:45px;box-sizing:border-box;border:0;border-radius:0;box-shadow:none;margin:0}
+.pdfgen .ppage.pfxp{height:1123px;min-height:0;overflow:hidden}
+.pdfgen .cs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pdfgen .ptask{padding:6px 0;gap:6px}
+.pdfgen .ptask svg.plot{max-width:58mm}
+.pdfgen .pgw svg.plot{max-width:none;width:85mm}
+.pdfgen .pbox{width:28mm;height:7.5mm}
+.pdfgen .psec{margin:8px 0 2px}
+.pdfgen .phead{margin-bottom:8px}
+.pdfgen .pfxp .pwork{min-height:12mm}
+.pdfgen .pbrow{grid-template-columns:2em minmax(0,1fr) minmax(0,1fr)}.pdfgen .pbrow>div:last-child{grid-column:auto}
+.pdfgen .pcells i{width:7mm;height:8.5mm}
+/* пробный вариант экзамена: поле «Решение» под задачей и бланк ответов клетками */
+.pfxp{display:flex;flex-direction:column}
+.psheet .ptask.pfx{display:flex;flex-direction:column;align-items:stretch;flex:1}
+.pwork{flex:1;min-height:110px;border:1px solid #9C9A92;border-radius:4px;position:relative}
+.pwork::before{content:'Решение';position:absolute;top:3px;left:8px;font-size:.72em;color:var(--muted)}
+.pgw{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;flex:1}
+.pgw svg.plot{flex:0 0 auto;width:85mm;max-width:100%;align-self:center}
+.pgw .pwork{min-width:180px}
+.pvno{margin-left:auto;font-size:1.3em;font-weight:700;border:2px solid var(--ink);border-radius:4px;padding:1px 10px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pblank{margin-top:6px}
+.pbrow{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1fr);gap:6px 16px;align-items:end;border-top:1px solid var(--line);padding:9px 0}
+.pbrow>b{font-size:1.15em;align-self:center}
+.pbl{display:block;font-size:.8em;color:var(--muted);margin-bottom:3px}
+.pbk{color:#8A887F;font-style:italic;padding-right:.15em}
+.pcells{display:inline-flex}
+.pcells i{width:7mm;height:8.5mm;border:1.5px solid var(--ink);margin-right:-1.5px}
+@media (max-width:700px){.cs{grid-template-columns:minmax(0,1fr)}.ppage{padding:16px 14px}.psheet{font-size:14px}
+  .pbrow{grid-template-columns:2em minmax(0,1fr)}.pbrow>div:last-child{grid-column:2}.pcells i{width:24px;height:30px}}
 @page{size:A4;margin:12mm}
 @media print{
   :root,:root:not([data-theme]),:root[data-theme]{--bg:#fff;--surface:#fff;--ink:#000;--muted:#444;--line:#bbb;--ivory:#f2f2f2;--accent-ink:#333;color-scheme:light}
@@ -320,6 +406,13 @@ a.lnk{color:var(--ink)}
   .pbox{width:28mm;height:7.5mm}
   .psec{margin:8px 0 2px}
   .phead{margin-bottom:8px}
+  /* пробный экзамен: лист фиксированной высоты, поля «Решение» делят свободное место. 240 мм — с запасом:
+     браузер может поставить свои поля до 25 мм сверху и снизу, и лист не должен переползать на следующую страницу */
+  .ppage.pfxp{display:flex!important;flex-direction:column;height:240mm;overflow:hidden}
+  .pfxp .pwork{min-height:12mm}
+  .pgw svg.plot{max-width:none}
+  .pcells i{width:7mm;height:8.5mm}
+  .pbrow{grid-template-columns:2em minmax(0,1fr) minmax(0,1fr)}.pbrow>div:last-child{grid-column:auto}
 }
 /* buddy */
 #buddy{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:0;z-index:20;width:110px;pointer-events:none;transform:translateY(110%);visibility:hidden;transition:transform .35s cubic-bezier(.3,1.4,.5,1),visibility 0s .35s}
@@ -696,7 +789,7 @@ function trendData(o){ const up=o.up??Math.random()<.5,sg=up?1:-1,st=o.step,dm=o
     for(let k=0;k<300;k++){ const dd=Array.from({length:Lp},()=>sg*ri(dm[0],dm[1])*st);let y;
       if(o.last!=null){y=[o.last];for(let i=Lp-1;i>=0;i--)y.unshift(y[0]-dd[i])}else{y=[ri(o.b[0],o.b[1])*st];dd.forEach(d=>y.push(y[y.length-1]+d))}
       const r=(y[Lp]-y[0])/Lp,f=y[Lp]+K*r;
-      if((o.int&&!Number.isInteger(r))||dd[Lp-1]===r||new Set(dd).size<2||Math.min(...y)<2*st||f<2*st||f<(o.lo||0)*y[0])continue;
+      if((o.int&&!Number.isInteger(r))||(o.frac&&Number.isInteger(r))||dd[Lp-1]===r||new Set(dd).size<2||Math.min(...y)<2*st||f<2*st||f<(o.lo||0)*y[0])continue;
       return {up,y,n,Lp,m0,mL:m0+Lp,K,mF:m0+Lp+K,r,f,step:st,r1:dd[Lp-1],labs:y.map((_,i)=>mN(m0+i))} } }
   RETRY() }
 /* линейный график по месяцам с сеткой: значения кратны step и читаются по линиям сетки */
@@ -1415,7 +1508,7 @@ function setHome(){
       <a class="tcard mid" href="#final" data-go="final"><span class="wk">70 минут · 80 баллов</span><b>Тренировочный экзамен</b><span class="n">8 задач итогового экзамена · баллы 5 + 5 · новые числа каждый раз</span></a>
       <a class="tcard" href="#chain" data-go="chain"><span class="wk">9 этапов · свой департамент</span><b>Сквозная задача</b><span class="n">Один заказ от замера до рассрочки · план с линейкой · новые числа каждый раз</span></a>
       <a class="tcard" href="#mix" data-go="mix"><span class="wk">5 задач · разные недели</span><b>Смешанная практика</b><span class="n">По одной задаче из пяти разных недель · подсказки · разбор</span></a>
-      <a class="tcard" href="#print" data-go="print"><span class="wk">A4 · PDF</span><b>Печать</b><span class="n">Шпаргалка со всеми формулами · бумажный вариант мини-мидтерма с ключом</span></a></div>
+      <a class="tcard" href="#print" data-go="print"><span class="wk">A4 · PDF</span><b>Печать</b><span class="n">Шпаргалка со всеми формулами · бумажный вариант мини-мидтерма и пробный вариант экзамена с ключом</span></a></div>
     <h3 class="sec">Мидтерм</h3><div class="tgrid">${TOPICS.filter(t=>t.id.startsWith('mid')).map(card).join('')}</div>
     <h3 class="sec">Темы по неделям</h3><div class="tgrid">${reg.map(card).join('')}</div></section>
   <p class="lead" style="font-size:.9em">Счётчик «Решено» ведётся по каждой теме отдельно и живёт, пока открыта страница: после перезагрузки он обнуляется. Тренажёр — для практики, в оценку он не идёт.</p>`;
@@ -1675,7 +1768,7 @@ function setAbout(){ leaveSpecial(); page='about'; cur=null; navRender(); docume
     <a class="tcard" href="#mix" data-go="mix"><span class="wk">5 задач · разные недели</span><b>Микс</b>
       <span class="n">По одной задаче из пяти разных недель. Под каждой есть подсказки; в конце «Проверить» — результаты и решения. Хорошо, чтобы проверить, не забылись ли старые темы.</span></a>
     <a class="tcard" href="#print" data-go="print"><span class="wk">A4 · PDF</span><b>Печать</b>
-      <span class="n">Шпаргалка со всеми формулами — с примерами и частыми ошибками по желанию. Бумажный вариант мини-мидтерма: до 30 вариантов с разными числами, ключ ответов с решениями.</span></a>
+      <span class="n">Шпаргалка со всеми формулами — с примерами и частыми ошибками по желанию. Бумажный вариант мини-мидтерма и пробный вариант экзамена: до 30 вариантов с разными числами, ключ ответов с решениями.</span></a>
     <a class="tcard" href="#midA" data-go="midA"><span class="wk">Темы «Мидтерм»</span><b>Мидтерм: части A и B</b>
       <span class="n">Часть A — номера A1–A6, часть B — кейсы B1–B5 всех департаментов. Примерно каждая третья задача — настоящая из вариантов α и β, остальные — по мотивам. Часть C — ответ словами, её тренажёр не проверяет: повторите объяснения по презентациям.</span></a>
   </div>
@@ -1783,8 +1876,8 @@ function mixResult(){ const tasks=MX; MX=null; const g=gradeTasks(tasks);
     <h3 class="sec">Разбор задач</h3><div class="xlist">${reviewHTML(tasks)}</div>
     <div class="actions"><button class="btn primary" id="mnew">Новый микс</button><a class="btn" href="#" data-go="home">На главную</a></div>`;
   bindGo($('#main')); $('#mnew').onclick=()=>setMix(true); window.scrollTo(0,0) }
-/* ---------- печать: шпаргалка формул и бумажный вариант мини-мидтерма с ключом ответов ---------- */
-const PR={mode:'cs',ex:true,mist:false,dept:'FD',n:1,key:false,sol:false,vars:null};
+/* ---------- печать: шпаргалка формул, бумажный вариант мини-мидтерма и пробный вариант экзамена с ключом ответов ---------- */
+const PR={mode:'cs',ex:true,mist:false,dept:'FD',n:1,fxc:{FD:1},pc:'',key:false,sol:false,same:true,roll:true,fxt:'tr',vars:null};
 const plogo=()=>{const l=document.querySelector('header .logo');return l?`<img class="plogo" src="${l.dataset.orig||l.src}" alt="Compass College">`:''};
 /* логотип в шапке — фисташковый (#ACB948), одинаковый в светлой и тёмной теме.
    Исходный чёрный PNG перекрашиваем на холсте; чёрный оригинал остаётся для печатных листов */
@@ -1805,7 +1898,7 @@ const plogo=()=>{const l=document.querySelector('header .logo');return l?`<img c
 const BPW={'н2':1,'н3':2,'н4':3,'н5':4,'н6':5,'н6–7':6,'н7':7,'н8':8,'н9':9,'н10':1,'н11':2,'н12':3};
 const LASTW=()=>TOPICS.filter(t=>!t.id.startsWith('mid')).slice(-1)[0].wk.replace('н',''); // последняя неделя курса — для шпаргалки
 
-const phead=(title,sub)=>`<div class="phead">${plogo()}<div><b>${title}</b><span>${sub}</span></div></div>`;
+const phead=(title,sub,right)=>`<div class="phead">${plogo()}<div><b>${title}</b><span>${sub}</span></div>${right?`<div class="phr">${right}</div>`:''}</div>`;
 /* Шпаргалка раскладывается по листам заранее: сайт измеряет высоту каждой темы в печатном размере
    и сам решает, что попадает на лист, в левую и правую колонку. Между листами — только принудительный разрыв:
    его соблюдают все браузеры, а «не разрывать блок» Safari не соблюдает и режет строки формул. */
@@ -1837,43 +1930,174 @@ function sheetVar(v){ const w=MW.find(x=>x.c===v.dept), A=v.tasks.filter(t=>t.no
     <div class="pname"><span>Фамилия, имя</span><span class="pline"></span><span>Группа</span><span class="pline s"></span><span>Дата</span><span class="pline s"></span></div>
     <p class="prule">Решение пишите на отдельном листе, ответ — числом в рамку, без единиц. Дробь пишите через косую черту, например 1&#47;8. В выборе обведите нужный вариант.</p>
     <h4 class="psec">Часть A</h4>${A.map(tk).join('')}</div>
-   <div class="ppage"><div class="pmini">Мини-мидтерм · вариант ${v.no} · ${v.dept}<span>Фамилия, имя</span><span class="pline"></span></div>
+   <div class="ppage"><div class="pmini">Мини-мидтерм · вариант ${v.no}<span>Фамилия, имя</span><span class="pline"></span></div>
     <h4 class="psec">Часть B · ${w.title}</h4>${expl(w)}${B.map(tk).join('')}</div>` }
-function sheetKey(vs){ return `<div class="ppage">${phead('Ключ ответов','Мини-мидтерм · '+vs.map(v=>'вариант '+v.no+' ('+v.dept+')').join(', '))}
-  ${vs.map(v=>`<h4 class="psec">Вариант ${v.no} · ${v.dept}</h4><table class="pkey">${v.tasks.map(t=>`<tr><td>${t.no}</td><td>${t.fields.map(f=>(f.label&&f.label!=='Ответ'?f.label+' ':'')+rightCell(f)).join(';&nbsp;&nbsp; ')}${PR.sol?`<div class="psol">${t.sol.map(nbr).join('<br>')}</div>`:''}</td></tr>`).join('')}</table>`).join('')}</div>` }
-function newVars(){ const nos=new Set(); return Array.from({length:PR.n},()=>{let no;do{no=ri(100,999)}while(nos.has(no));nos.add(no);return{no,dept:PR.dept,tasks:examTasks(PR.dept)}}) }
+/* титульный лист итогового экзамена (по образцу бланка Альфы, правки Айдара 04.12): без имени и группы — креатор узнаётся по номеру */
+/* логотип титульного листа — прежний, из бланков экзамена: чёрный квадрат «Compass College · Art & Design Professions» */
+const TLOGO='data:image/jpeg;base64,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';
+function sheetTitle(v,w,verb){
+  const info=[['Дисциплина','Математика, 1 курс'],['Форма контроля','итоговый экзамен, письменно'],['Семестр','осенний, 2026/2027 учебный год']];
+  const n8=[1,2,3,4,5,6,7,8];
+  return `<div class="ppage pfxp ptitle"><div class="pthead"><img class="ptlogo" src="${TLOGO}" alt="Compass College"><div><span>Учреждение среднего профессионального образования</span><b>«Компас колледж»</b></div></div>
+  <h2 class="ptname">ЭКЗАМЕНАЦИОННАЯ РАБОТА</h2>
+  <div class="ptstrip"><div><span class="ptl">Вариант</span><span class="ptbig">${v.no}</span></div><div><span class="ptl">Дата</span><span class="pline"></span></div></div>
+  <table class="ptinfo">${info.map(([k,val])=>`<tr><th>${k}</th><td>${val}</td></tr>`).join('')}</table>
+  <p class="ptplot"><b>Сюжет:</b> ${w.client} ${verb} ${w.what.split(':')[0]}</p>
+  <h3 class="ptsec">Как устроен экзамен</h3>
+  <ul class="ptlist"><li>Вы — ${w.who}. ${w.client} ${verb} ${w.what}. Восемь задач, в каждой один вопрос и промежуточный ответ к нему: за промежуточный ответ — 5 баллов, за ответ на вопрос — ещё 5.</li>
+  <li>Время — 70 минут. Можно: калькулятор, ваш рукописный лист-допуск A5. Нельзя: смартфон, тетрадь, наушники, смарт-часы.</li>
+  <li>Решение пишите в поле под задачей, ответы перенесите в бланк ответов (последний лист).</li>
+  <li>Ответ без минимального решения не засчитывается.</li>
+  <li>Задачи не зависят друг от друга. Если задача не получилась — переходите к следующей.</li>
+  <li>Округляйте так, как сказано в задаче. В бланк — только число, без единиц.</li></ul>
+  <div class="ptbot"><h3 class="ptsec">Баллы (заполняет преподаватель)</h3>
+  <table class="ptscore"><colgroup><col class="c0"><col class="c1"><col class="c2">${n8.map(()=>'<col>').join('')}<col class="c3"></colgroup>
+   <tr class="ph1"><th rowspan="2"></th><th rowspan="2">Допуск</th><th rowspan="2">Домашний<br>вариант</th><th colspan="8">Задачи</th><th rowspan="2" class="tot">Итого</th></tr>
+   <tr class="ph2">${n8.map(i=>`<th>${i}</th>`).join('')}</tr>
+   <tr class="pmx"><th class="rl">Макс.</th><td>10</td><td>10</td>${n8.map(()=>'<td>10</td>').join('')}<td class="tot">100</td></tr>
+   <tr class="pts"><th class="rl">Балл</th><td></td><td></td>${n8.map(()=>'<td></td>').join('')}<td class="tot"></td></tr></table>
+  <div class="ptsign"><span>Проверил:</span><span class="pline"></span><span>Айдар Маркилов</span><span class="ptgap"></span><span>Дата проверки:</span><span class="pline"></span></div></div></div>` }
+/* пробный вариант экзамена: лист 1 — шапка и задачи 1–4, лист 2 — задачи 5–8, под каждой задачей поле «Решение»;
+   лист 3 — бланк ответов: одна клетка — одна цифра (так ответы легко проверять и по скану).
+   Имени на листах нет: у каждого свой номер варианта, а кто какой номер получил — знает только преподаватель */
+function sheetFx(v){ const w=EXW[v.dept], verb=/^Ателье/.test(w.client)?'заказало':/^Сеть/.test(w.client)?'заказала':'заказал', fin=PR.fxt==='fin';
+  const pn=n=>fin?`<div class="pnum">${n}</div>`:''; // итоговый: титульный лист без номера, дальше 2, 3, 4
+  const work='<div class="pwork"></div>';
+  const tk=t=>`<div class="ptask pfx"><div class="pq"><b>${t.no}. ${t.title}.</b> ${nbr(t.q)}</div>${/class="plot"/.test(t.extra||'')?`<div class="pgw">${t.extra}${work}</div>`:(t.extra||'')+work}</div>`;
+  const cells='<span class="pcells">'+'<i></i>'.repeat(8)+'</span>';
+  return `${fin?sheetTitle(v,w,verb):''}<div class="ppage pfxp">${phead(FXN()+' · вариант '+v.no,'Математика · 1 курс · департамент '+v.dept+' · 70 минут · 8 задач по 10 баллов',fin?'':'Дата:<span class="pline"></span>')}
+    ${fin?'':`<p class="prule">Вы — ${w.who}. ${w.client} ${verb} ${w.what}. В каждой задаче два ответа, по 5 баллов. Решение пишите в поле под задачей. Ответы перенесите в бланк ответов (последний лист) — проверяется бланк.</p>`}
+    ${v.tasks.slice(0,4).map(tk).join('')}${pn(2)}</div>
+   <div class="ppage pfxp"><div class="pmini">${FXN()} · вариант ${v.no}</div>
+    ${v.tasks.slice(4).map(tk).join('')}${pn(3)}</div>
+   <div class="ppage pfxp">${phead('Бланк ответов',FXN()+' · департамент '+v.dept,`<span class="pvno">№ ${v.no}</span>`)}
+    <p class="prule">Одна клетка — одна цифра, запятая или знак минус. Пишите с первой клетки, без единиц. Дробь — через косую черту: 1&#47;8. Исправление — зачеркните клетки и напишите ответ рядом.</p>
+    <div class="pblank">${v.tasks.map(t=>`<div class="pbrow"><b>${t.no}</b>${t.fields.map((f,i)=>`<div><span class="pbl">${t.ty!==6&&t.fields.length===2?`<span class="pbk">${i?'конечный ответ':'промежуточный ответ'}</span> · `:''}${f.label}</span>${cells}</div>`).join('')}</div>`).join('')}</div>${pn(4)}</div>` }
+/* ведомость выдачи: номер варианта → креатор. Остаётся у преподавателя, не сканируется — на листах экзамена имён нет */
+/* надпись на листах пробного варианта: тренировочный или итоговый экзамен (Айдар печатает здесь и настоящие экзаменационные варианты) */
+const FXN=()=>PR.fxt==='fin'?'Итоговый экзамен':'Тренировочный экзамен';
+const VARW=n=>[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?' варианта':' вариантов';
+function sheetRoll(vs){ const P=20, L=Math.ceil(vs.length/P), ds=[...new Set(vs.map(v=>v.dept))], mx=ds.length>1; let h=''; // не больше 20 строк на листе — чтобы было где вписать имя и расписаться
+  const sub=FXN()+' · '+(mx?ds.map(d=>d+' '+vs.filter(v=>v.dept===d).length).join(' + '):'департамент '+ds[0])+' · '+vs.length+VARW(vs.length);
+  for(let s=0;s<L;s++) h+=`<div class="ppage">${phead('Ведомость выдачи вариантов',sub+(L>1?' · лист '+(s+1)+' из '+L:''))}
+  <div class="pname"><span>${mx?'Мат. группа':'Группа'}</span><span class="pline${mx?'':' s'}"></span><span>Дата</span><span class="pline s"></span></div>
+  <table class="proll"><tr><th>№</th><th>Вариант</th><th>Фамилия, имя</th><th>Подпись</th></tr>${vs.slice(s*P,s*P+P).map((v,i)=>`<tr><td>${s*P+i+1}</td><td>${v.no}</td><td></td><td class="ps"></td></tr>`).join('')}</table>
+  <div class="pname prsign"><span>Преподаватель</span><b class="prt">А. Маркилов</b><span class="prgap"></span><span>Подпись</span><span class="pline s"></span></div></div>`;
+  return h }
+function sheetKey(all){ const nm=all[0].kind==='fx'?FXN():'Мини-мидтерм', K=all[0].kind==='fx'?(PR.sol?1:3):(PR.sol?1:2); let h=''; // столько вариантов на лист, сколько помещается без уменьшения
+  for(let s=0;s<all.length;s+=K){ const vs=all.slice(s,s+K); h+=`<div class="ppage">${phead('Ключ ответов',nm+' · '+vs.map(v=>v.no).join(', '))}
+  ${vs.map(v=>`<h4 class="psec">Вариант ${v.no}</h4><table class="pkey">${v.tasks.map(t=>`<tr><td>${t.no}</td><td>${t.fields.map(f=>(f.label&&f.label!=='Ответ'?f.label+' ':'')+rightCell(f)).join(';&nbsp;&nbsp; ')}${PR.sol?`<div class="psol">${t.sol.map(nbr).join('<br>')}</div>`:''}</td></tr>`).join('')}</table>`).join('')}</div>` }
+  return h }
+/* Номер варианта — ключ к нему: «FD 4827 1936 A» = департамент, 8 цифр, версия генератора.
+   Все числа варианта получаются из номера (Math.random на время сборки заменён генератором от номера),
+   поэтому по номеру с бланка вариант и ключ восстанавливаются: makeVar('fx','FD 4827 1936 A').
+   Версия: если меняются задачи экзамена или мини-мидтерма, старые номера дадут другие числа —
+   тогда VAR_V → следующая буква, а прежний генератор сохраняется в VAR_GEN под старой буквой.
+   Буквы версий по порядку: A, C, E, F, H, J, K, M, N, P, R, T, W, X, Y (без O I L Z S G B Q D U V — от руки их путают с цифрами и друг с другом).
+   Версия C (с 04.12): первые 4 цифры номера задают профиль сложности экзамена (dpi, масштаб, k целый или дробный, месяцев кредита,
+   рост или падение, целый ли темп) — одинаково для всех департаментов, остальные 4 — сами числа. Пачка с одинаковым профилем — общие первые 4 цифры («код профиля»). */
+const fxProfile=()=>({dpi:pick([150,200,300]),s:pick([20,25,50]),kh:Math.random()<1/3,mon:pick([3,4,5,6]),up:Math.random()<.5,ti:Math.random()<.4});
+const VAR_V='C', VAR_GEN={A:{fx:d=>fxTasks(d),ex:d=>examTasks(d)},C:{fx:(d,a)=>{const R=Math.random;Math.random=seededRnd('prof|'+a+'|C');const P=fxProfile();Math.random=R;return fxTasks(d,P)},ex:d=>examTasks(d)}};
+function seededRnd(str){ let h=2166136261; for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)} let a=h>>>0;
+  return ()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296} }
+function makeVar(kind,no){ const m=String(no).trim().toUpperCase().match(/^([A-Z]{2,3})\s*(\d{4})\s*(\d{4})\s*([A-Z])$/); if(!m) return null;
+  const [,dept,a,b,ver]=m, g=VAR_GEN[ver]; if(!g||!DEPTS.includes(dept)) return null;
+  const n=`${dept} ${a} ${b} ${ver}`, R=Math.random; Math.random=seededRnd(kind+'|'+n);
+  try{ return {no:n,dept,kind,ver,tasks:g[kind](dept,a)} } finally{ Math.random=R } }
+const rndD=k=>String(Math.floor(Math.random()*10**k)).padStart(k,'0');
+const fxCounts=()=>DEPTS.filter(d=>PR.fxc[d]).map(d=>[d,PR.fxc[d]]), fxTotal=()=>fxCounts().reduce((s,c)=>s+c[1],0);
+const fxSig=()=>'fx|'+JSON.stringify(fxCounts())+'|'+(PR.same?PR.pc:'-');
+/* пробный экзамен: пачка из одного или нескольких департаментов (смешанная мат. группа); с одинаковым профилем у всех номеров общие первые 4 цифры — код профиля PR.pc */
+function newVars(){ const nos=new Set();
+  if(PR.mode==='fx'){ if(PR.same&&!/^\d{4}$/.test(PR.pc)) PR.pc=rndD(4); const out=[];
+    fxCounts().forEach(([dp,n])=>{for(let i=0;i<n;i++){let d;do{d=PR.same?PR.pc+rndD(4):rndD(8)}while(nos.has(dp+d));nos.add(dp+d);out.push(makeVar('fx',`${dp} ${d.slice(0,4)} ${d.slice(4)} ${VAR_V}`))}});
+    out.sig=fxSig(); return out }
+  const out=Array.from({length:PR.n},()=>{let d;do{d=rndD(8)}while(nos.has(d));nos.add(d);
+    return makeVar(PR.mode,`${PR.dept} ${d.slice(0,4)} ${d.slice(4)} ${VAR_V}`)}); out.sig='ex|'+PR.dept+'|'+PR.n; return out }
 function setPrint(){ leaveSpecial(); page='print'; cur=null; navRender(); centerNav(); document.title='Печать — '+SITE; window.scrollTo(0,0);
   document.body.classList.add('print-page'); renderPrint();
   // шпаргалку раскладываем по листам по замерам — после загрузки шрифта замеряем ещё раз
   if(document.fonts&&document.fonts.status!=='loaded') document.fonts.ready.then(()=>{if(page==='print'&&PR.mode==='cs')renderPrint()}) }
+/* «Скачать PDF»: каждый лист фотографируется html2canvas в размере A4 и складывается в PDF (jsPDF).
+   Библиотеки грузятся только при первом нажатии. В графиках цвета заданы CSS-переменными — перед снимком
+   подставляем готовые цвета, иначе html2canvas рисует график без линий */
+const PDF_LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+const loadJS=src=>new Promise((ok,no)=>{const o=document.querySelector(`script[src="${src}"]`);if(o&&o.dataset.ok)return ok();
+  const s=o||document.createElement('script');s.src=src;s.addEventListener('load',()=>{s.dataset.ok=1;ok()});s.addEventListener('error',no);if(!o)document.head.append(s)});
+async function pdfBuild(onPage){
+  for(const u of PDF_LIBS) await loadJS(u);
+  if(document.fonts) await document.fonts.ready;
+  const box=document.createElement('div'); box.className='psheet pdfgen'; box.innerHTML=$('#psheet').innerHTML; document.body.append(box);
+  // Safari: со встроенной разбивкой текста (Intl.Segmenter) html2canvas ставит лишний пробел перед точкой — на время снимка отключаем
+  const IS=window.Intl&&Intl.Segmenter; try{if(IS)Intl.Segmenter=undefined}catch(e){}
+  try{ box.querySelectorAll('svg *').forEach(e=>{const c=getComputedStyle(e);
+      ['fill','stroke','stroke-width','stroke-opacity','fill-opacity','opacity','font-family','font-size','font-weight'].forEach(k=>e.style.setProperty(k,c.getPropertyValue(k)))});
+    const pages=[...box.querySelectorAll('.ppage')], pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
+    for(let i=0;i<pages.length;i++){ onPage&&onPage(i+1,pages.length);
+      await new Promise(r=>setTimeout(r,30)); // пауза между листами: браузер успевает обновить кнопку и снег
+      const pg=pages[i]; // html2canvas копирует весь документ со стилями каждого элемента — копируем только этот лист (и стили в head), так в разы быстрее
+      const cv=await window.html2canvas(pg,{scale:2,backgroundColor:'#ffffff',logging:false,windowWidth:1200,
+        ignoreElements:e=>e.tagName!=='HEAD'&&!e.closest('head')&&!(e.contains(pg)||pg.contains(e))});
+      let w=210,h=cv.height/cv.width*210; if(h>297.5){w=w*297/h;h=297} // лист длиннее A4 — уменьшаем целиком, ничего не режем
+      if(i)pdf.addPage(); pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',(210-w)/2,0,w,h,undefined,'FAST') }
+    return pdf }
+  finally{ box.remove(); try{if(IS)Intl.Segmenter=IS}catch(e){} } }
+async function pdfDownload(btn){ if(btn.disabled)return; const lab=btn.textContent; btn.disabled=true; btn.textContent='Готовлю PDF…';
+  try{ const pdf=await pdfBuild((i,n)=>{if(n>1)btn.textContent=`Готовлю PDF… ${i} из ${n}`}); pdf.save(document.title.replace(/[\\/:*?"<>|]/g,'')+'.pdf') }
+  catch(e){ modal(`<div class="talkrow">${buddySVG('smile')}<div class="bubble">Не получилось собрать PDF. Проверьте интернет и попробуйте ещё раз.</div></div>`,[['Понятно','primary',c=>c()]]) }
+  finally{ btn.disabled=false; btn.textContent=lab } }
 function renderPrint(){
-  if(PR.mode==='ex'&&(!PR.vars||PR.vars.length!==PR.n||PR.vars[0].dept!==PR.dept)) PR.vars=newVars();
   const chk=(id,on,label)=>`<label class="pchk"><input type="checkbox" id="${id}"${on?' checked':''}> ${label}</label>`;
+  const vm=PR.mode==='ex'||PR.mode==='fx';
+  if(vm&&(!PR.vars||PR.vars.sig!==(PR.mode==='fx'?fxSig():'ex|'+PR.dept+'|'+PR.n))) PR.vars=newVars();
+  const NOPT=Array.from({length:16},(_,i)=>i+1), opt=v=>NOPT.map(n=>`<option${n===v?' selected':''}>${n}</option>`).join(''), fx=PR.mode==='fx';
+  const fxopts=()=>`<div class="depts" id="fdept">${DEPTS.map(d=>deptBtn(d,fx&&!!PR.fxc[d])).join('')}</div>
+        <p class="fnote" style="margin:0">Смешанная мат. группа — отметьте несколько департаментов и число вариантов для каждого.</p>
+        <div class="popts">${fxCounts().map(([d,n])=>`<label class="pchk">${fxCounts().length>1?d:'Вариантов'}: <select data-fd="${d}">${opt(n)}</select></label>`).join('')}${chk('fkey',PR.key,'ключ ответов')}${chk('fsol',PR.sol,'решения в ключе')}</div>
+        <div class="popts"><label class="pchk">Надпись на листах: <select id="fxt"><option value="tr"${PR.fxt!=='fin'?' selected':''}>Тренировочный экзамен</option><option value="fin"${PR.fxt==='fin'?' selected':''}>Итоговый экзамен</option></select></label></div>
+        <div class="popts">${chk('fsame',PR.same,'одинаковый профиль сложности')}${chk('froll',PR.roll,'ведомость выдачи')}</div>
+        ${PR.same?`<div class="popts"><label class="pchk">Код профиля: <input id="fpc" inputmode="numeric" maxlength="4" value="${PR.pc}" style="width:4.5em;font:inherit;font-weight:700;padding:2px 6px"></label><button type="button" class="btn" id="fpcnew" style="padding:4px 12px">Другой профиль</button></div>
+        <p class="fnote" style="margin:0">Тот же код у другой группы — тот же профиль сложности.</p>`:''}`;
+  const vopts=(x,on)=>`<div class="depts" id="${x}dept">${DEPTS.map(d=>deptBtn(d,on&&PR.dept===d)).join('')}</div>
+        <div class="popts"><label class="pchk">Вариантов: <select id="${x}n">${[1,2,3,4,5,6,8,10,15,20,25,30].map(n=>`<option${n===PR.n?' selected':''}>${n}</option>`).join('')}</select></label>${chk(x+'key',PR.key,'ключ ответов')}${chk(x+'sol',PR.sol,'решения в ключе')}</div>`;
   $('#main').innerHTML=`<section class="noprint"><div class="eyebrow">Для бумаги и PDF</div><h2 class="tt">Печать</h2>
-      <p class="lead">Выберите, что распечатать. Ниже показано, как это будет выглядеть на листе A4. «Распечатать» открывает окно печати: там можно выбрать принтер или «Сохранить как PDF».</p></section>
+      <p class="lead">Выберите, что распечатать. Ниже показано, как это будет выглядеть на листе A4. «Скачать PDF» сохраняет листы файлом PDF — его можно распечатать или отправить.</p></section>
     <div class="cols noprint">
       <section class="panel pchoice${PR.mode==='cs'?' on':''}" data-mode="cs"><h3>Шпаргалка: все формулы</h3>
         <p class="fnote" style="margin:0">Формулы всех тем недель 2–${LASTW()} на нескольких листах A4. Удобно повторять перед контрольными.</p>
         <div class="popts">${chk('pex',PR.ex,'с примерами')}${chk('pmist',PR.mist,'с частыми ошибками')}</div></section>
       <section class="panel pchoice${PR.mode==='ex'?' on':''}" data-mode="ex"><h3>Вариант мини-мидтерма</h3>
         <p class="fnote" style="margin:0">A1–A6 и кейс B1–B5 департамента, рамки для ответов. Ключ ответов — на отдельном листе. У каждого варианта свой номер и свои числа.</p>
-        <div class="depts" id="pdept">${DEPTS.map(d=>deptBtn(d,PR.mode==='ex'&&PR.dept===d)).join('')}</div>
-        <div class="popts"><label class="pchk">Вариантов: <select id="pn">${[1,2,3,4,5,6,8,10,15,20,25,30].map(n=>`<option${n===PR.n?' selected':''}>${n}</option>`).join('')}</select></label>${chk('pkey',PR.key,'ключ ответов')}${chk('psol',PR.sol,'решения в ключе')}</div></section>
+        ${vopts('p',PR.mode==='ex')}</section>
+      <section class="panel pchoice${PR.mode==='fx'?' on':''}" data-mode="fx"><h3>Пробный вариант экзамена</h3>
+        <p class="fnote" style="margin:0">8 задач тренировочного экзамена департамента, под каждой — поле для решения, последний лист — бланк ответов клетками. Можно раздать на дом перед экзаменом. Ключ ответов — на отдельном листе. У каждого варианта свой номер и свои числа. С галочкой «одинаковый профиль сложности» у всех вариантов одни и те же типы шагов (целый или дробный k, число месяцев кредита, рост или падение), различаются только числа; профиль задаётся кодом из 4 цифр. С надписью «Итоговый экзамен» у каждого варианта появляется титульный лист, а листы нумеруются 2, 3, 4. «Ведомость выдачи» — лист с номерами вариантов и пустыми строками для имён: заполняется при раздаче и остаётся у преподавателя.</p>
+        ${fxopts()}</section>
     </div>
-    <div class="actions noprint" style="margin-top:0"><button class="btn primary" id="pprint">Распечатать</button>${PR.mode==='ex'?`<button class="btn" id="pnew">${PR.n>1?'Новые варианты':'Новый вариант'}</button>`:''}</div>
-    <div id="psheet" class="psheet">${PR.mode==='cs'?sheetCS():PR.vars.map(sheetVar).join('')+(PR.key?sheetKey(PR.vars):'')}</div>`;
+    <div class="actions noprint" style="margin-top:0"><button class="btn primary" id="pprint">Скачать PDF</button>${vm?`<button class="btn" id="pnew">${(fx?fxTotal():PR.n)>1?'Новые варианты':'Новый вариант'}</button>`:''}</div>
+    <div id="psheet" class="psheet">${PR.mode==='cs'?sheetCS():PR.vars.map(PR.mode==='fx'?sheetFx:sheetVar).join('')+(PR.mode==='fx'&&PR.roll?sheetRoll(PR.vars):'')+(PR.key?sheetKey(PR.vars):'')}</div>`;
   const m=$('#main'), set=(o)=>{Object.assign(PR,o);renderPrint()};
   m.querySelectorAll('.pchoice').forEach(s=>s.addEventListener('click',()=>{if(PR.mode!==s.dataset.mode)set({mode:s.dataset.mode})}));
   $('#pex').onchange=e=>set({mode:'cs',ex:e.target.checked}); $('#pmist').onchange=e=>set({mode:'cs',mist:e.target.checked});
-  $('#pkey').onchange=e=>set({mode:'ex',key:e.target.checked}); $('#psol').onchange=e=>set({mode:'ex',sol:e.target.checked});
-  $('#pn').onchange=e=>set({mode:'ex',n:+e.target.value});
-  $('#pdept').onclick=e=>{const b=e.target.closest('button');if(b){e.stopPropagation();set({mode:'ex',dept:b.dataset.d})}};
+  [['p','ex']].forEach(([x,mode])=>{
+    $('#'+x+'key').onchange=e=>set({mode,key:e.target.checked}); $('#'+x+'sol').onchange=e=>set({mode,sol:e.target.checked});
+    $('#'+x+'n').onchange=e=>set({mode,n:+e.target.value});
+    $('#'+x+'dept').onclick=e=>{const b=e.target.closest('button');if(b){e.stopPropagation();set({mode,dept:b.dataset.d})}} });
   // имя PDF при «Сохранить как PDF» берётся из заголовка вкладки — пишем в нём, что на листах
   document.title=PR.mode==='cs'
     ?`Шпаргалка по математике — формулы недель 2–${LASTW()}${PR.ex?', с примерами':''}${PR.mist?' и ошибками':''}`
-    :`Мини-мидтерм ${PR.dept} — ${PR.n>1?PR.n+' вариантов':'вариант '+PR.vars[0].no}${PR.key?(PR.sol?' + ключ с решениями':' + ключ'):''}`;
-  $('#pprint').onclick=()=>window.print();
+    :fx?`${FXN()} — ${fxTotal()>1?fxCounts().map(([d,n])=>fxCounts().length>1?d+' '+n:d).join(' + ')+', '+fxTotal()+VARW(fxTotal())+(PR.same?', профиль '+PR.pc:''):'вариант '+PR.vars[0].no}${PR.roll?' + ведомость':''}${PR.key?(PR.sol?' + ключ с решениями':' + ключ'):''}`
+    :`Мини-мидтерм — ${PR.n>1?PR.dept+', '+PR.n+VARW(PR.n):'вариант '+PR.vars[0].no}${PR.mode==='fx'&&PR.roll?' + ведомость':''}${PR.key?(PR.sol?' + ключ с решениями':' + ключ'):''}`;
+  $('#pprint').onclick=e=>pdfDownload(e.currentTarget);
   if($('#pnew')) $('#pnew').onclick=()=>set({vars:null});
+  $('#fkey').onchange=e=>set({mode:'fx',key:e.target.checked}); $('#fsol').onchange=e=>set({mode:'fx',sol:e.target.checked});
+  $('#fdept').onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const d=b.dataset.d,c={...PR.fxc};
+    if(!fx) set({mode:'fx'}); else { if(c[d]){if(Object.keys(c).length>1)delete c[d]}else c[d]=fxCounts()[0][1]; set({fxc:c}) } };
+  m.querySelectorAll('select[data-fd]').forEach(s=>s.onchange=e=>set({mode:'fx',fxc:{...PR.fxc,[s.dataset.fd]:+s.value}}));
+  if($('#fpc')){ $('#fpc').onchange=e=>{const v=e.target.value.trim(); if(/^\d{4}$/.test(v)) set({mode:'fx',pc:v}); else e.target.value=PR.pc};
+    $('#fpcnew').onclick=e=>{e.stopPropagation();set({mode:'fx',pc:rndD(4)})} }
+  $('#fsame').onchange=e=>set({mode:'fx',same:e.target.checked,vars:null});
+  $('#fxt').onchange=e=>set({mode:'fx',fxt:e.target.value});
+  $('#froll').onchange=e=>set({mode:'fx',roll:e.target.checked});
 }
 
 /* ---------- обратная связь: сообщение уходит в Google Форму → Google Таблицу ---------- */
@@ -2229,7 +2453,7 @@ function chainFinal(){ const c=CH.c, self=CH.st.filter(x=>x.s==='ok').length, al
 
 /* ---------- тренировочный экзамен: 8 задач × (5 + 5), перенос ошибки, частичные баллы, 70 минут ---------- */
 const FX_KEY='trainer-final', FX_MIN=70; let FX=null, fxTick=null;
-/* слова департаментов: сюжеты свои, не из вариантов Альфа/Бета */
+/* слова департаментов: сюжеты свои, не из настоящих вариантов экзамена */
 const EXW={
  GD:{client:'Книжный магазин «Переплёт»',who:'графический дизайнер студии',what:'рекламу недели кино: от логотипа и витрины до сметы',
   t1:['Логотип для печати','Магазин прислал логотип шириной'],t2:['Плёнка на витрину','витрины','Плёнку клеят вертикальными полосами на всю высоту витрины'],
@@ -2258,7 +2482,7 @@ const EXW={
  FD:{client:'Ателье «Шёлковый путь»',who:'дизайнер одежды',what:'шторы и принты для нового зала: от принта до сметы',
   t1:['Принт для ткани','Ателье прислало рисунок принта шириной'],t2:['Шторы на окно','окна','Шторы шьют вертикальными полосами на всю высоту окна'],
   t3:['Нашивка с логотипом','нашивки','Для фартука продавца нашивку делают шириной'],t4:'пошива штор',t5:['Швейная машина в кредит','швейную машину'],
-  t6:['Выбор ткани','ткань (за 1 м) у семи поставщиков','Поставщик'],
+  t6:['Выбор ткани','ткань (за 1 м²) у семи поставщиков','Поставщик'],
   t7:['Случайный образ','Дизайнер выбирает ткань','ткани',['лён','хлопок','шёлк','вельвет','шерсть','атлас'],'цвет','цвета',['чёрный','белый','бордовый','оливковый','синий']],
   t8:['Рост подписчиков','сколько подписчиков было у ателье в Instagram на конец каждого месяца','подписчиков'],t8d:['Остаток ткани','сколько метров ткани оставалось на складе ателье на конец каждого месяца','м ткани',[10,20]]},
  ITB:{client:'Стартап «Жол-Бот»',who:'продуктовый дизайнер команды',what:'стенд для ярмарки и лендинг: от иконки до сметы',
@@ -2268,23 +2492,23 @@ const EXW={
   t7:['A/B-тест кнопки','Команда выбирает цвет кнопки','цвета',['зелёный','синий','оранжевый','фиолетовый','чёрный','красный'],'текст кнопки','текста',['«Начать»','«Скачать»','«Попробовать»','«Вперёд»','«Хочу!»']],
   t8:['Скачивания приложения','сколько раз скачали приложение за каждый месяц','скачиваний'],t8d:['Жалобы на приложение','сколько жалоб на приложение пришло за каждый месяц','жалоб',[10,20]]}};
 
-function fxTasks(dept){ const w=EXW[dept], T=[];
+function fxTasks(dept,P){ const w=EXW[dept], T=[];
   /* 1. единицы и dpi */
-  { let px,dpi; do{dpi=pick([150,200,300]);px=ri(8,40)*100}while(!isInt(px/dpi*100)); const inch=px/dpi, cm=r2(inch*2.54,1);
+  { let px,dpi; do{dpi=P?P.dpi:pick([150,200,300]);px=ri(8,40)*100}while(!isInt(px/dpi*100)); const inch=px/dpi, cm=r2(inch*2.54,1);
     T.push({ty:1,p:{px,dpi},ctol:0.06,title:w.t1[0],topic:'единицы и dpi',
      q:`${w.t1[1]} ${F(px,0)} пикселей. Для печати нужно разрешение ${dpi} dpi (${dpi} пикселей на дюйм). 1 дюйм = 2,54 см. Какой наибольшей ширины можно напечатать картинку? Найдите ширину в дюймах, потом в сантиметрах (до десятых).`,
      fields:[num('ширина в дюймах',inch,{show:F(inch,2),tol:0.005,traps:[[px*dpi,'Пиксели делим на dpi, а не умножаем.'],[px/2.54,'Сначала пиксели : dpi — получатся дюймы.']]}),
        num('ширина в сантиметрах',cm,{show:F(cm,1),tol:0.051,traps:[[px*2.54,'Пиксели × 2,54 без деления на dpi: сначала пиксели : dpi = дюймы.'],[inch/2.54,'Дюймы в сантиметры — умножаем на 2,54.']]})],
      sol:[`${F(px,0)} : ${dpi} = ${F(inch,2)} дюйма`,`${F(inch,2)} × 2,54 ≈ ${F(cm,1)} см`]}) }
   /* 2. масштаб и запас */
-  { const s=pick([20,25,50]), pl=ri(s===50?30:s===25?60:80,s===50?55:s===25?100:120)/10, real=r2(pl*s,1), z=pick([5,10,15]), len=r2((real+z)/100,3);
+  { const s=P?P.s:pick([20,25,50]), pl=ri(s===50?30:s===25?60:80,s===50?55:s===25?100:120)/10, real=r2(pl*s,1), z=pick([5,10,15]), len=r2((real+z)/100,3);
     T.push({ty:2,p:{z},ctol:0.006,title:w.t2[0],topic:'масштаб и запас',
      q:`На плане в масштабе 1&nbsp;:&nbsp;${s} высота ${w.t2[1]} — ${F(pl,1)} см. ${w.t2[2]}, к каждой полосе добавляют технологический запас ${z} см. Найдите реальную высоту в сантиметрах. Какой длины нужна одна полоса? Ответ дайте в метрах.`,
      fields:[num('реальная высота, см',real,{show:F(real,1),traps:[[pl/s,'Масштаб 1 : '+s+' — реальный размер в '+s+' раз больше: умножаем, а не делим.']]}),
        num('длина полосы, м',len,{show:F(len,3),tol:0.0005,part:[[r2(real*(1+z/100)/100,4),2]],traps:[[real*(1+z/100)/100,`Запас — ${z} сантиметров, а не ${z} %: прибавляем ${z} см.`],[real+z,'Это сантиметры. В метры — : 100.'],[real/100,'Не забудьте технологический запас.']]})],
      sol:[`${F(pl,1)} × ${s} = ${F(real,1)} см`,`${F(real,1)} + ${z} = ${F(real+z,1)} см = ${F(len,3)} м`]}) }
   /* 3. подобие k² */
-  { let sw,sh,k; do{sw=ri(8,30);sh=ri(10,40);k=pick([2,2.5,3,4,5,6])}while(sw===sh||!isInt(sw*k)||sw*k>200); const W=sw*k, tp=pick([100,120,150,200]), price=r2(tp*k*k,2);
+  { let sw,sh,k; do{sw=ri(8,30);sh=ri(10,40);k=pick(P?(P.kh?[1.5,2.5,3.5]:[2,3,4,5,6]):[2,2.5,3,4,5,6])}while(sw===sh||!isInt(sw*k)||sw*k>200); const W=sw*k, tp=pick([100,120,150,200]), price=r2(tp*k*k,2);
     T.push({ty:3,p:{tp},ctol:1,title:w.t3[0],topic:'подобие, k²',
      q:`Эскиз ${w.t3[1]} — ${sw} см × ${sh} см, его пробная печать стоит ${tp} сом. ${w.t3[2]} ${F(W,0)} см с теми же пропорциями. Цена печати пропорциональна площади. Найдите k. Сколько стоит печать?`,
      fields:[num('k',k,{show:F(k,2),traps:[[sw/W,'k = новый размер : эскиз, а не наоборот.'],[W-sw,'k — во сколько раз больше, а не на сколько.']]}),
@@ -2292,14 +2516,14 @@ function fxTasks(dept){ const w=EXW[dept], T=[];
      sol:[`k = ${F(W,0)} : ${sw} = ${F(k,2)}`,`${tp} × ${F(k,2)}² = ${tp} × ${F(k*k,2)} = ${F(price,0)} сом`]}) }
   /* 4. наценка и скидка */
   { const cost=ri(10,48)*1000, m=pick([20,25,30,40,50]), d=pick([5,10,15,20]), after=cost*(1+m/100), pay=r2(after*(1-d/100),2);
-    if(m===d) return fxTasks(dept);
+    if(m===d) return fxTasks(dept,P);
     T.push({ty:4,p:{d},ctol:1,title:'Цена для заказчика',topic:'наценка и скидка',
      q:`Себестоимость ${w.t4} — ${F(cost,0)} сом. Студия делает наценку ${m} %, а потом соглашается дать заказчику скидку ${d} % от этой цены. Найдите цену после наценки. Сколько заплатит заказчик?`,
      fields:[num('после наценки, сом',after,{show:F(after,0),traps:[[cost*m/100,'Это только наценка. Цена = себестоимость × '+F(1+m/100,2)+'.']]}),
        num('заплатит, сом',pay,{show:F(pay,2),tol:0.5,part:[[cost*(1+(m-d)/100),3]],traps:[[cost*(1+(m-d)/100),`Проценты сложены одним числом (+${m} − ${d}). Скидка считается от новой цены: × ${F(1-d/100,2)}.`],[after*d/100,'Это только скидка. Заплатит = цена × '+F(1-d/100,2)+'.'],[cost*(1-d/100),'Скидку берут от цены после наценки, а не от себестоимости.']]})],
      sol:[`${F(cost,0)} × ${F(1+m/100,2)} = ${F(after,0)} сом`,`${F(after,0)} × ${F(1-d/100,2)} = ${F(pay,2)} сом`]}) }
   /* 5. сложный процент */
-  { const cr=ri(5,25)*10000, r=pick([2,3,4,5]), m=pick([3,4,5,6]), m1=cr*(1+r/100), sum=Math.round(cr*(1+r/100)**m);
+  { const cr=ri(5,25)*10000, r=pick([2,3,4,5]), m=P?P.mon:pick([3,4,5,6]), m1=cr*(1+r/100), sum=Math.round(cr*(1+r/100)**m);
     T.push({ty:5,p:{r,m},ctol:2,title:w.t5[0],topic:'сложный процент',
      q:`Студия покупает ${w.t5[1]} за ${F(cr,0)} сом в кредит. Каждый месяц долг вырастает на ${r} % от того, что уже накопилось. Через ${pl(m,MON)} долг возвращают одним платежом. Каким будет долг через месяц? Какую сумму вернут через ${pl(m,MON)}? Округлите до целых сом.`,
      fields:[num('долг через месяц, сом',m1,{show:F(m1,0),tol:0.5,traps:[[cr*r/100,'Это только проценты за месяц. Долг = кредит × '+F(1+r/100,2)+'.']]}),
@@ -2323,7 +2547,7 @@ function fxTasks(dept){ const w=EXW[dept], T=[];
        num('вероятность, %',P,{show:`${F(P,1)} (или 1/${n})`,tol:0.051,alt:[[1/n,0.0006]],traps:[[100/(n1+n2),'Вероятность посчитана по сумме вариантов, а их произведение.'],[n,'Вероятность одной комбинации = 1 : число комбинаций.']]})],
      sol:[`${n1} × ${n2} = ${n}`,`P = 1/${n} ≈ ${F(100/n,2)} % ≈ ${F(P,1)} %`]}) }
   /* 8. темп и прогноз: рост или падение на каждом шаге; 4–6 месяцев с любого месяца; прогноз на 3–8 месяцев */
-  { const up=Math.random()<.5,c=up?w.t8:w.t8d,{y,n,Lp,m0,mL,K,mF,r:tr,f:fc,step:st,labs,r1}=trendData({up,step:pick(c[3]||[50,100]),b:up?[4,30]:[30,50],d:[1,4]});
+  { const up=P?P.up:Math.random()<.5,c=up?w.t8:w.t8d,{y,n,Lp,m0,mL,K,mF,r:tr,f:fc,step:st,labs,r1}=trendData({up,step:pick(c[3]||[50,100]),b:up?[4,30]:[30,50],d:[1,4],lo:up?0:.5,int:P&&P.ti,frac:P&&!P.ti}); // падение: прогноз не ниже половины начального значения
     const trR=r2(tr,1),fcR=Math.round(fc),A=gM(m0),Z=mN(mL),Zg=gM(mL),on=c[1].includes('на конец')?'на конец '+gM(mF):inM(mF);
     T.push({ty:8,p:{last:y[Lp],K},ctol:1.5,title:c[0],topic:'темп и прогноз',
      q:`График показывает, ${c[1]}. Найдите средний темп с ${A} по ${Z} (${c[2]} в месяц, до десятых${up?'':'; падение — со знаком минус'}). Сколько будет ${on}, если этот темп сохранится?`,
@@ -2367,9 +2591,10 @@ function finalStartModal(){ let dept=null;
     [['Отмена','',c=>c()],['Приступить','primary go',c=>{if(!dept)return;c();startFinal(dept)}]],{band:false});
   const g=m.querySelector('.row .primary'); g.disabled=true;
   m.querySelector('.depts').onclick=e=>{const b=e.target.closest('button');if(!b)return;dept=b.dataset.d;[...b.parentElement.children].forEach(x=>x.classList.toggle('sel',x===b));g.disabled=false} }
-function startFinal(dept){ unlockAudio(); FX={start:Date.now(),dept,tasks:fxTasks(dept),warned:false}; store(FX_KEY,FX); renderFinal(FX); window.scrollTo(0,0) }
+function startFinal(dept){ unlockAudio(); const d=String(Math.floor(Math.random()*1e8)).padStart(8,'0'), v=makeVar('fx',`${dept} ${d.slice(0,4)} ${d.slice(4)} ${VAR_V}`); // номер — как у бумажного варианта: по нему восстанавливаются задачи и ключ
+  FX={start:Date.now(),dept,no:v.no,tasks:v.tasks,warned:false}; store(FX_KEY,FX); renderFinal(FX); window.scrollTo(0,0) }
 function renderFinal(st){ FX=st; document.body.classList.add('exam-on'); const w=EXW[st.dept];
-  $('#main').innerHTML=`<section><div class="eyebrow">Тренировочный экзамен · ${st.dept}</div><h2 class="tt">${w.client}</h2>
+  $('#main').innerHTML=`<section><div class="eyebrow">Тренировочный экзамен · ${st.no?'вариант '+st.no:st.dept}</div><h2 class="tt">${w.client}</h2>
       <p class="lead">Вы — ${w.who}. ${w.client} ${/^Ателье/.test(w.client)?'заказало':/^Сеть/.test(w.client)?'заказала':'заказал'} ${w.what}. Восемь задач, в каждой два шага.</p></section>
     <div class="timer" id="xtimer"><span id="xtlabel">Осталось</span><b id="xtime">${fmt(st.start+FX_MIN*60000-Date.now())}</b></div>
     <div class="xlist">${st.tasks.map((t,i)=>`<article class="xtask"><div class="xhead"><span class="no-">Задача ${t.no} · ${t.title}</span><span class="fnote" style="margin:0">10 баллов</span></div><p class="q">${t.q}</p>${t.extra||''}<div class="fields">${fieldsHTML(t,'x'+i)}</div></article>`).join('')}</div>
@@ -2386,7 +2611,7 @@ function finishFinal(){ const st=FX; if(!st)return; leaveSpecial(); store(FX_KEY
   statSend(st.tasks.flatMap(t=>statRows(t,t.res,'экзамен',t.topic,st.dept)));
   const spent=Math.min(Date.now(),st.start+(FX_MIN*60+GRACE_S)*1000)-st.start, all=total===80;
   const rows=st.tasks.map(t=>`<tr><td>${t.no}. ${t.title}</td><td>${t.topic}</td><td><b>${t.pts}</b> из 10</td></tr>`).join('');
-  $('#main').innerHTML=`<section class="panel res-top res-band bband"><div class="res-sum"><div class="eyebrow">Тренировочный экзамен · ${st.dept} · результат</div>
+  $('#main').innerHTML=`<section class="panel res-top res-band bband"><div class="res-sum"><div class="eyebrow">Тренировочный экзамен · ${st.no?'вариант '+st.no:st.dept} · результат</div>
       <div class="big">Баллы: ${total} из 80</div>
       <div class="big" style="font-size:1.2em">Задач решено полностью: ${st.tasks.filter(t=>t.ok).length} из 8</div>
       <div class="big" style="font-size:1.2em">Затрачено времени: ${Math.floor(spent/60000)} мин ${Math.floor(spent/1000)%60} с из ${FX_MIN} мин</div></div>
@@ -2488,8 +2713,13 @@ function drift(){document.getElementById('wzDrift')?.remove();if(!on)return;
 /* шапка Деда Мороза на пиксельном портрете (вариант B: опушка с наклоном, хвост справа, помпон у уха) */
 const HAT=[".........................",".........................",".......AAAAA.............",".....AARRRRrAA...........","....ARRRhhRRRrAA.........","...ARRhhRRRRRRrrA........","..ARRhhRRRRRRRRrrA.......","..ARhRRRRRRRRRRRrrA......",".ARRhRRRRRRRRRRRRrrAA....",".ARhRRRRRRRRRRRRRRrRdA...",".ARRWRRRWRRRRRRRRRRRrdA..",".AWWWWWWWWRRWRRRWRRRRdA..",".AWWWWWWWWWWWWWWWWARrdA..",".AwWWwWWwWWWWWWWWWARrdA..",".AwwgwwgwwwWWwWWwWARrdA..","..........gww.wwgwAARdA..","...................AWWWA.","...................WWWWwA","...................WWWwwA","...................WWwwgA","...................AwwgA.","....................AAA.."],
   HC={A:'#141412',R:'#D9342B',h:'#EE5B45',r:'#A9241C',d:'#761510',W:'#FFFFFF',w:'#E6E9ED',g:'#BCC2C9'};
-function hat(){document.querySelectorAll('svg.px[viewBox="0 0 64 33"]').forEach(s=>{const old=s.querySelector('.wzhat');if(!on){old?.remove();return}if(old)return;
-  const g=el('g',{class:'wzhat'});HAT.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(HC[row[i]])g.appendChild(el('rect',{x:i,y:j,width:1.02,height:1.02,fill:HC[row[i]]}))});s.appendChild(g)})}
+/* шапка надевается на портрет с табличкой (главная) и на портрет в чёрных очках («Авторы» на странице «О тренажёре»).
+   У второго голова выше на 9 пикселей: кадр расширяем до 24 × 30 (с шапкой), ширина та же 96 px — ровно 4 точки на пиксель */
+const HATAT=[['0 0 64 33',0,''],['0 0 20 24',-9,'0 -6 24 30']];
+function hat(){HATAT.forEach(([vb,dy,vb2])=>document.querySelectorAll(`svg.px[viewBox="${vb}"],svg.px[data-wzvb="${vb}"]`).forEach(s=>{const old=s.querySelector('.wzhat');
+  if(!on){if(old){old.remove();if(s.dataset.wzvb){s.setAttribute('viewBox',s.dataset.wzvb);delete s.dataset.wzvb}}return}if(old)return;
+  const g=el('g',{class:'wzhat',transform:`translate(0 ${dy})`});HAT.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(HC[row[i]])g.appendChild(el('rect',{x:i,y:j,width:1.02,height:1.02,fill:HC[row[i]]}))});
+  if(vb2){s.dataset.wzvb=vb;s.setAttribute('viewBox',vb2)}s.appendChild(g)}))}
 /* снег: квадратики, пиксельные снежинки и знаки π, φ, ∞, √, e, %, Δ */
 const GL=[['#####','.#.#.','.#.#.','.#.#.','.#..#'],['..#..','.###.','#.#.#','#.#.#','.###.','..#..'],['.##.##.','#..#..#','#..#..#','.##.##.'],['....###','....#..','#...#..','.#.#...','..#....'],['.###.','#...#','#####','#....','.###.'],['#..#..#','.#.#.#.','..###..','#######','..###..','.#.#.#.','#..#..#'],['##..#','##.#.','..#..','.#.##','#..##'],['..#..','.#.#.','.#.#.','#...#','#####']];
 let cv,cx,W,H,F=[];
