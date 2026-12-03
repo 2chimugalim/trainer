@@ -191,8 +191,8 @@ a.btn{display:inline-block;text-decoration:none}
 .hero h2{font-size:2em;line-height:1.1;margin:4px 0 8px;text-wrap:balance}
 .hero p{margin:0 0 10px;max-width:60ch}
 .hero .cta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
-.hero .me{position:relative;width:300px;align-self:end}
-.hero .me>svg{width:300px;height:auto;display:block}
+.hero .me{position:relative;width:320px;align-self:end} /* 320 = 64 пикселя рисунка × 5: все пиксели одинаковые */
+.hero .me>svg{width:320px;height:auto;display:block}
 /* секретное послание: облачко над головой, рот открывается и закрывается */
 .hero .me{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .hero .me .mc{visibility:hidden}
@@ -205,7 +205,7 @@ a.btn{display:inline-block;text-decoration:none}
   background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:7px 12px;font-weight:700;line-height:1.3;pointer-events:none}
 .hero .me .say[hidden]{display:none}
 .hero .me .say svg{position:absolute;left:30px;top:calc(100% - 2px);width:20px;height:36px;overflow:visible}
-@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .me{justify-self:center;width:100%;max-width:300px;margin-top:0} /* облачко на телефоне ложится поверх кнопок (pointer-events:none), без пустого места под ними */.hero .me>svg{width:100%}}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .me{justify-self:center;width:100%;max-width:320px;margin-top:0} /* облачко на телефоне ложится поверх кнопок (pointer-events:none), без пустого места под ними */.hero .me>svg{width:100%}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .stat b{display:block;font-size:1.7em;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -446,6 +446,18 @@ footer .fbline{color:var(--ink)}
 svg.plan{display:block}
 @media (max-width:560px){nav.topics .nlong{display:none}}
 @media (max-width:560px){nav.topics{flex-wrap:wrap}}
+/* зимнее оформление (с 03.12): снег, сугробы, гирлянды — слои поверх страницы, нажатиям не мешают */
+:root{--sn:#93A9BD;--dr:#FFFFFF;--drl:#CBD6DF;--wire:#141412}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sn:#FFFFFF;--dr:#E8EEF3;--drl:#B9C6D1;--wire:#5E5D57}}
+:root[data-theme="dark"]{--sn:#FFFFFF;--dr:#E8EEF3;--drl:#B9C6D1;--wire:#5E5D57}
+#wzSnow{position:fixed;inset:0;pointer-events:none;z-index:60}
+#wzDrift{position:fixed;left:0;bottom:0;height:24px;pointer-events:none;z-index:59}
+#wzTop,#wzCor{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+nav.topics .snowbtn{margin-left:auto;color:var(--muted)}
+#wzTop,#wzCor{z-index:14} /* под закреплённой строкой тем (z 15) */
+header.top .brand,header.top .tools{position:relative;z-index:16} /* название и кнопки — поверх провода */ /* под закреплённой строкой тем (z 15) */
+@keyframes wzst{0%,49%{opacity:1}50%,100%{opacity:.25}}
+@media print{.wz,#snowbtn,.wzhat{display:none!important}}
 </style>
 
 <div class="wrap">
@@ -1346,9 +1358,12 @@ let page='home'; // home | topic | exam | mix
 const navLink=(id,label,on,extra='')=>`<a href="${id==='home'?'#':'#'+id}" data-id="${id}" class="${on?'on':''}"${on?' aria-current="page"':''}${extra}>${label}</a>`;
 /* темы в меню «Темы»: группы по неделям, мидтерм — отдельной группой */
 const topicGroups=()=>{const g=[];TOPICS.forEach(t=>{const h=t.id.startsWith('mid')?'Мидтерм':'Неделя '+t.wk.replace('н','');let x=g.find(y=>y[0]===h);if(!x)g.push(x=[h,[]]);x[1].push(t)});return g};
+/* зимнее оформление: кнопка в строке тем справа (в шапке не помещалась — строка переносилась) */
+let SNOW=true;try{if(localStorage.getItem('trainer-snow')==='off')SNOW=false}catch(e){}
+const snowBtn=()=>`<button type="button" class="tmenu snowbtn" id="snowbtn" title="Зимнее оформление: снег, гирлянды, шапка" aria-pressed="${SNOW}"><span class="nlong">New Year </span>mood ${SNOW?'ON':'OFF'}</button>`;
 function navRender(){ const tp=page==='topic'&&cur;
   $('#nav').innerHTML=navLink('home','Главная',page==='home')+navLink('exam','Мини-мидтерм',page==='exam')+navLink('chain','Сквозная<span class="nlong"> задача</span>',page==='chain')+navLink('final','Экзамен',page==='final')+navLink('mix','Микс',page==='mix')
-  +`<button type="button" class="tmenu${tp?' on':''}" id="tmbtn" aria-expanded="false" aria-controls="tmenu"><span class="tl">Темы</span>${tp?`<span class="tcur"><span class="wk">${cur.wk}</span>${SHORT[cur.id]||cur.title}</span>`:''}<span class="car" aria-hidden="true">▾</span></button>`
+  +`<button type="button" class="tmenu${tp?' on':''}" id="tmbtn" aria-expanded="false" aria-controls="tmenu"><span class="tl">Темы</span>${tp?`<span class="tcur"><span class="wk">${cur.wk}</span>${SHORT[cur.id]||cur.title}</span>`:''}<span class="car" aria-hidden="true">▾</span></button>`+snowBtn()
   +`<div class="tpanel" id="tmenu" hidden>${topicGroups().map(([h,ts])=>`<div class="tgrp"><b>${h}</b>${ts.map(t=>navLink(t.id,SHORT[t.id]||t.title,tp&&cur.id===t.id,` title="${t.title}"`)).join('')}</div>`).join('')}</div>`;
   // «О тренажёре» и «Печать» живут в шапке — подсвечиваем открытую
   document.querySelectorAll('[data-hdr]').forEach(a=>{const on=a.dataset.hdr===page;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
@@ -1417,11 +1432,7 @@ const TALK=(()=>{const s=[], nb=' ';
   for(let i=tips.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tips[i],tips[j]]=[tips[j],tips[i]]}
   [...tips,'Всё, советы кончились.'].forEach(t=>s.push([t,t]));
   s.push(['*насвистывает песенку*','~whistle']); // вместо блипов — свист
-  ['Но Вы не ушли.','Тогда слушайте секрет.'].forEach(t=>s.push([t,t]));
-  // секрет: кусочки добавляются к облачку, с новым предложением облачко очищается
-  [['Если Вы','дочитали','до этого','места,','Вы упорнее','почти всех','креаторов.'],['Подойдите','ко мне','после пары','и тихо','скажите слово','Фисташка.']]
-    .forEach(p=>p.forEach((x,i)=>s.push([p.slice(0,i+1).join(' '),x])));
-  ['С меня презент ;)','Тсс. Это между нами.','Хорошо? :)','Удачи на экзамене! :)'].forEach(t=>s.push([t,t]));
+  s.push(['Удачи на экзамене! :)','Удачи на экзамене! :)']);
   return s})();
 let talkI=0, talkT=[], AC=null;
 function blip(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended')AC.resume();
@@ -2436,4 +2447,70 @@ const bigLabel=on=>{const b=$('#bigbtn');b.textContent=on?'Мелкий шриф
 $('#bigbtn').onclick=()=>{const on=document.documentElement.classList.toggle('big');bigLabel(on);try{localStorage.setItem('trainer-big',on?'1':'')}catch(e){}};
 try{if(localStorage.getItem('trainer-big')){document.documentElement.classList.add('big');bigLabel(true)}}catch(e){}
 route();
+</script>
+<script>
+/* ---------- зимнее оформление (с 03.12): пиксельный снег со спецснежинками, сугробы, гирлянды наверху и на главном блоке, шапка Деда Мороза.
+   Кнопка «New Year mood ON / OFF» в строке тем справа выключает всё; выбор помнится в браузере. Чтобы убрать зиму совсем — удалить этот блок, кнопку #snowbtn и стили .wz */
+(function(){
+const NS='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BUL=['#E0402F','#4FA83D','#3C7FD9','#F2C230']; // красный, зелёный, синий, жёлтый
+const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+let bi=0,on=SNOW,raf=0;
+function bulb(g,x,y){x=Math.round(x/3)*3;y=Math.round(y/3)*3;const c=BUL[bi%BUL.length],d=(bi*0.37%2).toFixed(2);bi++;
+  const t=el('g',{transform:`translate(${x} ${y})`});
+  t.appendChild(el('rect',{x:-2,y:0,width:4,height:3,fill:'var(--wire)'}));
+  const b=el('rect',{x:-3,y:3,width:6,height:9,fill:c});if(!reduce)b.style.animation=`wzst ${1.6+bi%3*.4}s steps(1) ${d}s infinite`;t.appendChild(b);
+  t.appendChild(el('rect',{x:-1,y:5,width:2,height:3,fill:'#fff',opacity:.6}));g.appendChild(t)}
+/* провод A→B с провисом s, лампы через шаг sp; провод лесенкой по сетке 3 px */
+function swag(g,A,B,s,sp,off){
+  const C=[(A[0]+B[0])/2,(A[1]+B[1])/2+2*s],P=t=>[(1-t)**2*A[0]+2*(1-t)*t*C[0]+t*t*B[0],(1-t)**2*A[1]+2*(1-t)*t*C[1]+t*t*B[1]];
+  const pts=[];for(let i=0;i<=60;i++){const p=P(i/60);pts.push([Math.round(p[0]/3)*3,Math.round(p[1]/3)*3])}
+  const d='M'+pts.map(p=>p.join(' ')).join('H').replace(/H(-?\d+) (-?\d+)/g,(m,x,y)=>`H${x}V${y}`);
+  g.appendChild(el('path',{d,fill:'none',stroke:'var(--wire)','stroke-width':2}));
+  let L=0,pr=P(0);const ts=[];for(let i=1;i<=200;i++){const p=P(i/200);L+=Math.hypot(p[0]-pr[0],p[1]-pr[1]);ts.push([L,i/200]);pr=p}
+  const n=Math.max(1,Math.floor(L/sp));
+  for(let k=0;k<n;k++){const w=(k+(off??.5))*L/n,t=(ts.find(q=>q[0]>=w)||ts[ts.length-1])[1],p=P(t);bulb(g,p[0],p[1])}}
+/* гирлянда наверху: провисает через шапку и строку тем */
+function topG(){document.getElementById('wzTop')?.remove();if(!on)return;bi=0;
+  const W=document.documentElement.clientWidth,s=el('svg',{id:'wzTop',class:'wz',width:W,height:240}),k=W<700?2:4;
+  const nv=document.getElementById('nav'),lo=Math.min(110,Math.max(36,(nv?nv.getBoundingClientRect().top+scrollY:100)-16)); // провисает до строки тем, не заходя в неё
+  for(let i=0;i<k;i++)swag(s,[i*W/k,2],[(i+1)*W/k,2],lo-(i%2)*14,36);document.body.appendChild(s)}
+/* гирлянды на верхних углах главного блока «Тренажёр: решайте, проверяйте, разбирайтесь» */
+function corners(){document.getElementById('wzCor')?.remove();const h=document.querySelector('.hero');if(!on||!h)return;
+  const D=document.documentElement,s=el('svg',{id:'wzCor',class:'wz',width:D.scrollWidth,height:D.scrollHeight}),r=h.getBoundingClientRect();
+  if(!r.width)return;const x=r.left+scrollX,y=r.top+scrollY,w=Math.min(110,r.width*.4);bi=0;
+  swag(s,[x-3,y+18],[x+w,y-3],7,24,.55);swag(s,[x+r.width+3,y+18],[x+r.width-w,y-3],7,24,.55);document.body.appendChild(s)}
+/* сугробы внизу экрана — низкие, лесенкой */
+function drift(){document.getElementById('wzDrift')?.remove();if(!on)return;
+  const W=document.documentElement.clientWidth,H=24,s=el('svg',{id:'wzDrift',class:'wz',width:W,height:H,viewBox:`0 0 ${W} ${H}`});
+  let x=0,p=`M0 ${H}`;while(x<W){const w=Math.round(4+Math.random()*8)*6,h=Math.round(1+Math.random()*2.4)*6;p+=`V${H-h}H${Math.min(W,x+w)}`;x+=w}p+=`V${H}Z`;
+  s.appendChild(el('path',{d:p,fill:'var(--dr)',stroke:'var(--drl)','stroke-width':1.2}));document.body.appendChild(s)}
+/* шапка Деда Мороза на пиксельном портрете (вариант B: опушка с наклоном, хвост справа, помпон у уха) */
+const HAT=[".........................",".........................",".......AAAAA.............",".....AARRRRrAA...........","....ARRRhhRRRrAA.........","...ARRhhRRRRRRrrA........","..ARRhhRRRRRRRRrrA.......","..ARhRRRRRRRRRRRrrA......",".ARRhRRRRRRRRRRRRrrAA....",".ARhRRRRRRRRRRRRRRrRdA...",".ARRWRRRWRRRRRRRRRRRrdA..",".AWWWWWWWWRRWRRRWRRRRdA..",".AWWWWWWWWWWWWWWWWARrdA..",".AwWWwWWwWWWWWWWWWARrdA..",".AwwgwwgwwwWWwWWwWARrdA..","..........gww.wwgwAARdA..","...................AWWWA.","...................WWWWwA","...................WWWwwA","...................WWwwgA","...................AwwgA.","....................AAA.."],
+  HC={A:'#141412',R:'#D9342B',h:'#EE5B45',r:'#A9241C',d:'#761510',W:'#FFFFFF',w:'#E6E9ED',g:'#BCC2C9'};
+function hat(){document.querySelectorAll('svg.px[viewBox="0 0 64 33"]').forEach(s=>{const old=s.querySelector('.wzhat');if(!on){old?.remove();return}if(old)return;
+  const g=el('g',{class:'wzhat'});HAT.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(HC[row[i]])g.appendChild(el('rect',{x:i,y:j,width:1.02,height:1.02,fill:HC[row[i]]}))});s.appendChild(g)})}
+/* снег: квадратики, пиксельные снежинки и знаки π, φ, ∞, √, e, %, Δ */
+const GL=[['#####','.#.#.','.#.#.','.#.#.','.#..#'],['..#..','.###.','#.#.#','#.#.#','.###.','..#..'],['.##.##.','#..#..#','#..#..#','.##.##.'],['....###','....#..','#...#..','.#.#...','..#....'],['.###.','#...#','#####','#....','.###.'],['#..#..#','.#.#.#.','..###..','#######','..###..','.#.#.#.','#..#..#'],['##..#','##.#.','..#..','.#.##','#..##'],['..#..','.#.#.','.#.#.','#...#','#####']];
+let cv,cx,W,H,F=[];
+const mk=y=>({g:Math.random()<.22?GL[Math.floor(Math.random()*GL.length)]:null,x:Math.random()*W,y:y??-24,r:Math.random()<.7?2:3,v:.3+Math.random()*.9,p:Math.random()*6.3,a:.5+Math.random()*.5});
+function rs(){if(!cv)return;const dpr=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(dpr,0,0,dpr,0,0)}
+function frame(){if(!cv)return;cx.clearRect(0,0,W,H);cx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--sn').trim();
+  for(const f of F){if(!reduce){f.y+=f.v;f.p+=.01;f.x+=Math.sin(f.p)*.35;if(f.y>H+24)Object.assign(f,mk())}
+    if(f.g){const X=Math.round(f.x/3)*3,Y=Math.round(f.y/3)*3;cx.globalAlpha=Math.max(f.a,.8);f.g.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]=='#')cx.fillRect(X+i*3,Y+j*3,3,3)})}
+    else{cx.globalAlpha=f.a;cx.fillRect(Math.round(f.x/3)*3,Math.round(f.y/3)*3,f.r*2,f.r*2)}}
+  cx.globalAlpha=1;if(!reduce)raf=requestAnimationFrame(frame)}
+function snow(){cancelAnimationFrame(raf);document.getElementById('wzSnow')?.remove();cv=null;if(!on)return;
+  cv=document.createElement('canvas');cv.id='wzSnow';cv.className='wz';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);cx=cv.getContext('2d');rs();
+  F=[];for(let i=0;i<80;i++)F.push(mk(Math.random()*H));frame()}
+function all(){hat();topG();corners();drift()}
+const lab=()=>{const b=document.getElementById('snowbtn');if(b){b.innerHTML='<span class="nlong">New Year </span>mood '+(on?'ON':'OFF');b.setAttribute('aria-pressed',on)}};
+lab();snow();all();
+document.addEventListener('click',e=>{if(!e.target.closest('#snowbtn'))return;on=SNOW=!on;try{localStorage.setItem('trainer-snow',on?'':'off')}catch(e){}lab();snow();all()});
+addEventListener('resize',()=>{rs();clearTimeout(all.t);all.t=setTimeout(all,200)});
+/* ушли с главной — гирлянду с углов главного блока убираем сразу; вернулись — вешаем сразу; положение уточняем после перерисовки */
+const re=()=>{const h=!!document.querySelector('.hero'),c=document.getElementById('wzCor');if(!h)c?.remove();else if(!c){hat();corners()}clearTimeout(corners.t);corners.t=setTimeout(()=>{hat();corners()},120)};
+new MutationObserver(re).observe(document.getElementById('main')||document.body,{childList:true,subtree:true});
+new ResizeObserver(re).observe(document.body);
+})();
 </script>
