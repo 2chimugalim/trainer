@@ -410,6 +410,13 @@ a.lnk{color:var(--ink)}
      браузер может поставить свои поля до 25 мм сверху и снизу, и лист не должен переползать на следующую страницу */
   .ppage.pfxp{display:flex!important;flex-direction:column;height:240mm;overflow:hidden}
   .pfxp .pwork{min-height:12mm}
+  /* лазерный принтер печатает серый точками — бледно; в печати всё чёрное, заливок нет, сетка графика — тонкая серая */
+  .psheet{--ink:#000;--muted:#000;--line:#000;--accent:#000;--accent-ink:#000}
+  .psheet svg.plot{--line:#888}
+  .pwork{border-color:#000}
+  .pbk,.ptlist li::marker{color:#000}
+  .ptinfo th,.ptscore tr.ph1 th,.ptscore tr.ph2 th{background:none!important}
+  .pfxp .pnum{position:static;flex:none;margin-top:auto;padding-top:3mm} /* номер страницы — последней строкой листа, под полями решения */
   .pgw svg.plot{max-width:none}
   .pcells i{width:7mm;height:8.5mm}
   .pbrow{grid-template-columns:2em minmax(0,1fr) minmax(0,1fr)}.pbrow>div:last-child{grid-column:auto}
@@ -2018,7 +2025,8 @@ function setPrint(){ leaveSpecial(); page='print'; cur=null; navRender(); center
   document.body.classList.add('print-page'); renderPrint();
   // шпаргалку раскладываем по листам по замерам — после загрузки шрифта замеряем ещё раз
   if(document.fonts&&document.fonts.status!=='loaded') document.fonts.ready.then(()=>{if(page==='print'&&PR.mode==='cs')renderPrint()}) }
-/* «Скачать PDF»: каждый лист фотографируется html2canvas в размере A4 и складывается в PDF (jsPDF).
+/* сборка PDF из листов-картинок (прежняя «Скачать PDF»). Кнопки больше нет: Canon по AirPrint такие PDF не печатает.
+   Функция оставлена для проверок. Каждый лист фотографируется html2canvas в размере A4 и складывается в PDF (jsPDF).
    Библиотеки грузятся только при первом нажатии. В графиках цвета заданы CSS-переменными — перед снимком
    подставляем готовые цвета, иначе html2canvas рисует график без линий */
 const PDF_LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
@@ -2061,7 +2069,7 @@ function renderPrint(){
   const vopts=(x,on)=>`<div class="depts" id="${x}dept">${DEPTS.map(d=>deptBtn(d,on&&PR.dept===d)).join('')}</div>
         <div class="popts"><label class="pchk">Вариантов: <select id="${x}n">${[1,2,3,4,5,6,8,10,15,20,25,30].map(n=>`<option${n===PR.n?' selected':''}>${n}</option>`).join('')}</select></label>${chk(x+'key',PR.key,'ключ ответов')}${chk(x+'sol',PR.sol,'решения в ключе')}</div>`;
   $('#main').innerHTML=`<section class="noprint"><div class="eyebrow">Для бумаги и PDF</div><h2 class="tt">Печать</h2>
-      <p class="lead">Выберите, что распечатать. Ниже показано, как это будет выглядеть на листе A4. «Скачать PDF» сохраняет листы файлом PDF — его можно распечатать или отправить.</p></section>
+      <p class="lead">Выберите, что распечатать. Ниже показано, как это будет выглядеть на листе A4. «Распечатать или скачать PDF» открывает окно печати: выберите принтер или «Сохранить как PDF». Отключите в нём колонтитулы.</p></section>
     <div class="cols noprint">
       <section class="panel pchoice${PR.mode==='cs'?' on':''}" data-mode="cs"><h3>Шпаргалка: все формулы</h3>
         <p class="fnote" style="margin:0">Формулы всех тем недель 2–${LASTW()} на нескольких листах A4. Удобно повторять перед контрольными.</p>
@@ -2073,7 +2081,7 @@ function renderPrint(){
         <p class="fnote" style="margin:0">8 задач тренировочного экзамена департамента, под каждой — поле для решения, последний лист — бланк ответов клетками. Можно раздать на дом перед экзаменом. Ключ ответов — на отдельном листе. У каждого варианта свой номер и свои числа. С галочкой «одинаковый профиль сложности» у всех вариантов одни и те же типы шагов (целый или дробный k, число месяцев кредита, рост или падение), различаются только числа; профиль задаётся кодом из 4 цифр. С надписью «Итоговый экзамен» у каждого варианта появляется титульный лист, а листы нумеруются 2, 3, 4. «Ведомость выдачи» — лист с номерами вариантов и пустыми строками для имён: заполняется при раздаче и остаётся у преподавателя.</p>
         ${fxopts()}</section>
     </div>
-    <div class="actions noprint" style="margin-top:0"><button class="btn primary" id="pprint">Скачать PDF</button>${vm?`<button class="btn" id="pnew">${(fx?fxTotal():PR.n)>1?'Новые варианты':'Новый вариант'}</button>`:''}</div>
+    <div class="actions noprint" style="margin-top:0"><button class="btn primary" id="pprint">Распечатать или скачать PDF</button>${vm?`<button class="btn" id="pnew">${(fx?fxTotal():PR.n)>1?'Новые варианты':'Новый вариант'}</button>`:''}</div>
     <div id="psheet" class="psheet">${PR.mode==='cs'?sheetCS():PR.vars.map(PR.mode==='fx'?sheetFx:sheetVar).join('')+(PR.mode==='fx'&&PR.roll?sheetRoll(PR.vars):'')+(PR.key?sheetKey(PR.vars):'')}</div>`;
   const m=$('#main'), set=(o)=>{Object.assign(PR,o);renderPrint()};
   m.querySelectorAll('.pchoice').forEach(s=>s.addEventListener('click',()=>{if(PR.mode!==s.dataset.mode)set({mode:s.dataset.mode})}));
@@ -2087,7 +2095,7 @@ function renderPrint(){
     ?`Шпаргалка по математике — формулы недель 2–${LASTW()}${PR.ex?', с примерами':''}${PR.mist?' и ошибками':''}`
     :fx?`${FXN()} — ${fxTotal()>1?fxCounts().map(([d,n])=>fxCounts().length>1?d+' '+n:d).join(' + ')+', '+fxTotal()+VARW(fxTotal())+(PR.same?', профиль '+PR.pc:''):'вариант '+PR.vars[0].no}${PR.roll?' + ведомость':''}${PR.key?(PR.sol?' + ключ с решениями':' + ключ'):''}`
     :`Мини-мидтерм — ${PR.n>1?PR.dept+', '+PR.n+VARW(PR.n):'вариант '+PR.vars[0].no}${PR.mode==='fx'&&PR.roll?' + ведомость':''}${PR.key?(PR.sol?' + ключ с решениями':' + ключ'):''}`;
-  $('#pprint').onclick=e=>pdfDownload(e.currentTarget);
+  $('#pprint').onclick=()=>window.print(); // текстом, чёрным: принтеры по AirPrint не печатают PDF из листов-картинок
   if($('#pnew')) $('#pnew').onclick=()=>set({vars:null});
   $('#fkey').onchange=e=>set({mode:'fx',key:e.target.checked}); $('#fsol').onchange=e=>set({mode:'fx',sol:e.target.checked});
   $('#fdept').onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const d=b.dataset.d,c={...PR.fxc};
