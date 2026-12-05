@@ -1504,8 +1504,8 @@ function setHome(){
     <div><div class="eyebrow">1 курс · математика</div>
       <h2>Тренажёр: решайте, проверяйте, разбирайтесь</h2>
       <p>Здесь собраны все темы курса. По каждой теме — тренажёр, формулы, частые ошибки и ссылки на материалы занятий.</p>
-      <p>Готовитесь к итоговому экзамену? Начните с тренировочного: 8 задач, 70 минут, ответы проверяются сразу. Сквозная задача — те же темы в одном сюжете, шаг за шагом.</p>
-      <div class="cta"><a class="btn primary" href="#final" data-go="final">${load(FX_KEY)?'Продолжить экзамен':'Тренировочный экзамен · 70 минут'}</a><a class="btn" href="#chain" data-go="chain">${load(CH_KEY)?'Продолжить сквозную задачу':'Сквозная задача'}</a></div>
+      <p>Готовитесь к итоговому экзамену? Начните с тренировочного: 8&nbsp;задач, 70&nbsp;минут, ответы проверяются сразу. Сквозная задача — те же темы в одном сюжете, шаг за шагом.</p>
+      <div class="cta"><a class="btn primary" href="#final" data-go="final">${load(FX_KEY)?'Продолжить экзамен':'Тренировочный экзамен'}</a><a class="btn" href="#chain" data-go="chain">${load(CH_KEY)?'Продолжить сквозную задачу':'Сквозная задача'}</a></div>
     </div>
     <div class="me" role="img" aria-label="Айдар Султанович с табличкой-приветствием">${buddySVG('hello')}<div class="say" id="mesay" hidden><span></span><svg viewBox="0 0 20 36" aria-hidden="true"><path d="M1 0 L19 0 L4 34 Z" fill="var(--surface)"/><path d="M1 0 L4 34 L19 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg></div></div>
   </section>
@@ -2591,7 +2591,8 @@ function fxDeduct(t,f,raw,x,targets){ const few=fxDigits(raw)<Math.min(2,fxDigit
     if(near(x,-T)) return 'Потерян знак минус. −2 балла.';
     for(const [k,s] of FXDED){ if(k===2.54&&t.ty!==1) continue; if(near(x,T*k)) return s+'больше верного. −2 балла.'; if(near(x,T/k)) return s+'меньше верного. −2 балла.' }
     const d=((String(f.show).match(/^[−-]?[\d\s]*(?:,(\d+))?/)||[])[1]||'').length, u=10**-d;
-    if(f.tol>=0.5*u-1e-9&&Math.abs(x-T)<=f.tol+u+1e-9) return 'Округлено не так, как сказано в задаче. −2 балла.' }
+    const rd=Math.min(decOf(raw),6), p=10**rd, cut=Math.trunc(T*p+1e-9*Math.sign(T))/p, rnd=Math.round(T*p)/p;
+    if(f.tol>=0.5*u-1e-9&&(Math.abs(x-T)<=f.tol+u+1e-9||!few&&rd!==d&&Math.abs(x-rnd)<=1e-9*Math.max(1,Math.abs(T))||!few&&Math.abs(x-cut)<=1e-9*Math.max(1,Math.abs(T))&&Math.abs(cut-T)>f.tol)) return 'Округлено не так, как сказано в задаче. −2 балла.' }
   return null }
 function fxGrade(t){ const v0=parseAns(t.fields[0].raw), f0ok=!!evalField(t.fields[0],t.fields[0].raw).ok;
   const raws=t.fields.map(f=>String(f.raw??'').trim());
@@ -2619,7 +2620,8 @@ function setFinal(){ leaveSpecial(); page='final'; cur=null; navRender(); center
       <li>На работу — <b>70 минут</b>. Таймер всё время виден вверху экрана. Калькулятор можно.</li>
       <li>В каждой задаче два шага, за каждый — 5 баллов. Всего — <b>80 баллов</b>.</li>
       <li>Если первый шаг неверный, а второй сделан верно по Вашему числу — второй засчитывается.</li>
-      <li>Баллы — как на итоговом экзамене: ошибка с запятой, единицами, процентами, округлением или знаком минус — 3 из 5, ответы перепутаны местами — 4 и 4, типичная ловушка (неверный способ) — 1. После проверки видно, за что сняты баллы.</li>
+      <li>Баллы — как на итоговом экзамене: ошибка с запятой, единицами, процентами, округлением или знаком минус — 3 из 5, ответы перепутаны местами — 4 и 4, типичная ловушка (неверный способ) — 1. После проверки видно, за что сняты баллы. Решение сайт не видит, поэтому балла за попытку здесь нет: на бумаге может выйти чуть больше.</li>
+      <li>На итоговом экзамене к 80 баллам за задачи добавляются ещё 20: лист-допуск — 10, домашний вариант&nbsp;— 10. Всего&nbsp;— <b>100&nbsp;баллов</b>.</li>
       <li>Подсказок по ходу работы нет. Когда время выйдет, прозвучит сигнал и будет ещё минута, потом работа проверится сама.</li>
       <li>Если случайно обновить страницу, ответы и таймер сохранятся.</li></ul></section>
     <div><button class="btn primary" id="fxstart">Начать</button></div>`;
