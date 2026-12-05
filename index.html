@@ -2608,7 +2608,9 @@ function finalStartModal(){ let dept=null;
   const g=m.querySelector('.row .primary'); g.disabled=true;
   m.querySelector('.depts').onclick=e=>{const b=e.target.closest('button');if(!b)return;dept=b.dataset.d;[...b.parentElement.children].forEach(x=>x.classList.toggle('sel',x===b));g.disabled=false} }
 function startFinal(dept){ unlockAudio(); const d=String(Math.floor(Math.random()*1e8)).padStart(8,'0'), v=makeVar('fx',`${dept} ${d.slice(0,4)} ${d.slice(4)} ${VAR_V}`); // номер — как у бумажного варианта: по нему восстанавливаются задачи и ключ
-  FX={start:Date.now(),dept,no:v.no,tasks:v.tasks,warned:false}; store(FX_KEY,FX); renderFinal(FX); window.scrollTo(0,0) }
+  FX={start:Date.now(),dept,no:v.no,tasks:v.tasks,warned:false}; store(FX_KEY,FX);
+  statSend([{where:'экзамен-старт',kind:'вариант '+v.no,dept}]); // открыл экзамен — видно и тех, кто не дошёл до проверки
+  renderFinal(FX); window.scrollTo(0,0) }
 function renderFinal(st){ FX=st; document.body.classList.add('exam-on'); const w=EXW[st.dept];
   $('#main').innerHTML=`<section><div class="eyebrow">Тренировочный экзамен · ${st.no?'вариант '+st.no:st.dept}</div><h2 class="tt">${w.client}</h2>
       <p class="lead">Вы — ${w.who}. ${w.client} ${/^Ателье/.test(w.client)?'заказало':/^Сеть/.test(w.client)?'заказала':'заказал'} ${w.what}. Восемь задач, в каждой два шага.</p></section>
@@ -2624,8 +2626,10 @@ function tickFinal(){ if(!FX||page!=='final')return; const left=FX.start+FX_MIN*
   else finishFinal() }
 function finishFinal(){ const st=FX; if(!st)return; leaveSpecial(); store(FX_KEY,null); document.querySelectorAll('.modal').forEach(m=>m.remove());
   const total=st.tasks.reduce((s,t)=>s+fxGrade(t),0);
-  statSend(st.tasks.flatMap(t=>statRows(t,t.res,'экзамен',t.topic,st.dept)));
   const spent=Math.min(Date.now(),st.start+(FX_MIN*60+GRACE_S)*1000)-st.start, all=total===80;
+  statSend([...st.tasks.flatMap(t=>statRows(t,t.res,'экзамен',t.topic,st.dept)),
+    {where:'экзамен-итог',kind:'вариант '+(st.no||''),field:'баллы',ans:total,right:80,res:st.tasks.filter(t=>t.ok).length+' из 8 задач полностью',
+     trap:`${Math.floor(spent/60000)} мин ${Math.floor(spent/1000)%60} с${spent>=FX_MIN*60000?', по таймеру':''}`,dept:st.dept}]);
   const rows=st.tasks.map(t=>`<tr><td>${t.no}. ${t.title}</td><td>${t.topic}</td><td><b>${t.pts}</b> из 10</td></tr>`).join('');
   $('#main').innerHTML=`<section class="panel res-top res-band bband"><div class="res-sum"><div class="eyebrow">Тренировочный экзамен · ${st.no?'вариант '+st.no:st.dept} · результат</div>
       <div class="big">Баллы: ${total} из 80</div>
