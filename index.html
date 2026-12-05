@@ -1498,16 +1498,14 @@ function route(){ const id=location.hash.slice(1);
 function setHome(){
   leaveSpecial(); page='home'; cur=null; navRender(); $('#nav').scrollLeft=0; document.title=SITE;
   const types=TOPICS.reduce((s,t)=>s+Object.keys(t.gens).length,0), reg=TOPICS.filter(t=>!t.id.startsWith('mid'));
-  let last='';try{const id=localStorage.getItem('trainer-topic');const t=TOPICS.find(x=>x.id===id);if(t)last=`<a class="btn primary" href="#${t.id}" data-go="${t.id}">Продолжить: ${t.title}</a>`}catch(e){}
-  const midCls=last?'btn':'btn primary';
   const card=t=>`<a class="tcard${t.id.startsWith('mid')?' mid':''}" href="#${t.id}" data-go="${t.id}"><span class="wk">${t.id.startsWith('mid')?'Мидтерм':'Неделя '+t.wk.replace('н','')}</span><b>${t.title}</b><span class="n">${pl(Object.keys(t.gens).length,['тип задач','типа задач','типов задач'])}${MAT[t.id]?' · материалы занятий':''}</span></a>`;
   $('#main').innerHTML=`
   <section class="hero">
     <div><div class="eyebrow">1 курс · математика</div>
       <h2>Тренажёр: решайте, проверяйте, разбирайтесь</h2>
       <p>Здесь собраны все темы курса. По каждой теме — тренажёр, формулы, частые ошибки и ссылки на материалы занятий.</p>
-      <p>Можно повторить конкретную тему или готовиться к мидтерму и дополнительной работе по нему.</p>
-      <div class="cta">${last}<a class="${midCls}" href="#midA" data-go="midA">Мидтерм — Часть A</a><a class="${midCls}" href="#midB" data-go="midB">Мидтерм — Часть B</a><a class="btn" href="#exam" data-go="exam">${load(EXAM_KEY)?'Продолжить мини-мидтерм':'Мини-мидтерм · 50 минут'}</a></div>
+      <p>Готовитесь к итоговому экзамену? Начните с тренировочного: 8 задач, 70 минут, ответы проверяются сразу. Сквозная задача — те же темы в одном сюжете, шаг за шагом.</p>
+      <div class="cta"><a class="btn primary" href="#final" data-go="final">${load(FX_KEY)?'Продолжить экзамен':'Тренировочный экзамен · 70 минут'}</a><a class="btn" href="#chain" data-go="chain">${load(CH_KEY)?'Продолжить сквозную задачу':'Сквозная задача'}</a></div>
     </div>
     <div class="me" role="img" aria-label="Айдар Султанович с табличкой-приветствием">${buddySVG('hello')}<div class="say" id="mesay" hidden><span></span><svg viewBox="0 0 20 36" aria-hidden="true"><path d="M1 0 L19 0 L4 34 Z" fill="var(--surface)"/><path d="M1 0 L4 34 L19 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg></div></div>
   </section>
@@ -2551,7 +2549,7 @@ function fxTasks(dept,P){ const w=EXW[dept], T=[];
     T.push({ty:5,p:{r,m},ctol:2,title:w.t5[0],topic:'сложный процент',
      q:`Студия покупает ${w.t5[1]} за ${F(cr,0)} сом в кредит. Каждый месяц долг вырастает на ${r} % от того, что уже накопилось. Через ${pl(m,MON)} долг возвращают одним платежом. Каким будет долг через месяц? Какую сумму вернут через ${pl(m,MON)}? Округлите до целых сом.`,
      fields:[num('долг через месяц, сом',m1,{show:F(m1,0),tol:0.5,traps:[[cr*r/100,'Это только проценты за месяц. Долг = кредит × '+F(1+r/100,2)+'.']]}),
-       num(`вернут через ${pl(m,MON)}, сом`,sum,{show:F(sum,0),tol:1,part:[[cr*(1+r*m/100),0]],traps:[[cr*(1+r*m/100),`Это простой процент. Каждый месяц процент начисляется на уже выросший долг: × ${F(1+r/100,2)} ${m} ${RAZ(m)}.`],[cr*(1+r/100)*m,'Долг не умножают на число месяцев: его каждый месяц умножают на '+F(1+r/100,2)+'.']]})],
+       num(`вернут через ${pl(m,MON)}, сом`,sum,{show:F(sum,0),tol:0.5,part:[[cr*(1+r*m/100),0]],traps:[[cr*(1+r*m/100),`Это простой процент. Каждый месяц процент начисляется на уже выросший долг: × ${F(1+r/100,2)} ${m} ${RAZ(m)}.`],[cr*(1+r/100)*m,'Долг не умножают на число месяцев: его каждый месяц умножают на '+F(1+r/100,2)+'.']]})],
      sol:[`${F(cr,0)} × ${F(1+r/100,2)} = ${F(m1,0)} сом`,`${F(cr,0)} × ${F(1+r/100,2)}${sup(m)} = ${F(cr,0)} × ${F((1+r/100)**m,6)} ≈ ${F(sum,0)} сом`]}) }
   /* 6. среднее и медиана */
   { let v,sum,srt,med; do{const b=ri(25,80)*10; v=[];for(let i=0;i<6;i++)v.push(b+ri(-6,6)*10); v.push(Math.round(b*ri(20,32)/100)*10);
@@ -2560,7 +2558,7 @@ function fxTasks(dept,P){ const w=EXW[dept], T=[];
     T.push({ty:6,p:{},ctol:0,title:w.t6[0],topic:'среднее и медиана',
      q:`Студия собрала цены на ${w.t6[1]} (сом). Найдите среднюю цену и медиану цены. Среднее округлите до целых.`,
      extra:`<div class="tblwrap" style="min-width:0"><table class="ans"><tr><th>${w.t6[2]}</th>${v.map((x,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>Цена, сом</td>${v.map(x=>`<td>${F(x,0)}</td>`).join('')}</tr></table></div>`,
-     fields:[num('среднее, сом',mean,{show:F(mean,0),tol:1,traps:[[sum,'Это сумма. Среднее = сумма : 7.'],[sum/6,'Цен семь — делим на 7.']]}),
+     fields:[num('среднее, сом',mean,{show:F(mean,0),tol:0.5,traps:[[sum,'Это сумма. Среднее = сумма : 7.'],[sum/6,'Цен семь — делим на 7.']]}),
        num('медиана, сом',med,{show:F(med,0),part:[[v[3],0]],traps:[[v[3],'Медиана — середина упорядоченного ряда. Сначала расставьте цены по возрастанию.'],[(srt[2]+srt[3])/2,'Чисел семь — посередине ровно одно, 4-е.']]})],
      sol:[`${F(sum,0)} : 7 ≈ ${F(sum/7,1)} → ${F(mean,0)} сом`,`ряд: ${srt.map(x=>F(x,0)).join(', ')} → медиана ${F(med,0)} сом`]}) }
   /* 7. правило произведения и вероятность */
@@ -2584,13 +2582,30 @@ function fxTasks(dept,P){ const w=EXW[dept], T=[];
 function fxCarry(t,v){ const p=t.p; switch(t.ty){
   case 1: return [v*2.54]; case 2: return [(v+p.z)/100]; case 3: return [p.tp*v*v]; case 4: return [v*(1-p.d/100)];
   case 5: return [v*(1+p.r/100)**(p.m-1)]; case 6: return []; case 7: return v>0?[100/v,1/v]:[]; case 8: return [p.last+(p.K??3)*v] } return [] }
-function fxGrade(t){ const v0=parseAns(t.fields[0].raw);
-  t.res=t.fields.map((f,j)=>{ const raw=String(f.raw??'').trim(); if(!raw) return {ok:null,tip:null,pts:0};
+/* баллы — по рубрике итогового экзамена (05.12): верно — 5; ошибка, видная по числу (запятая, единицы/проценты, округление, минус) — 3 (−2);
+   ответы перепутаны местами — 4 и 4 (−1 с каждого); ловушка (неверный способ) — 1; прочее неверное — 0. Решения сайт не видит, поэтому «без решения — 3» здесь нет. */
+const FXDED=[[10,'Ошибка с запятой: число в 10 раз '],[100,'Не переведено: единицы или проценты — число в 100 раз '],[1000,'Не переведены единицы: число в 1000 раз '],[2.54,'Не переведены единицы (дюймы ↔ сантиметры): число в 2,54 раза ']];
+function fxDeduct(f,raw,x,targets){ const tr=0.5*10**-Math.min(decOf(raw),6), near=(a,b)=>Math.abs(a-b)<=Math.max(tr,Math.abs(b)*0.002)+1e-9;
+  for(const T of targets){ if(!isFinite(T)||T===0) continue;
+    if(near(x,-T)) return 'Потерян знак минус. −2 балла.';
+    for(const [k,s] of FXDED){ if(near(x,T*k)) return s+'больше верного. −2 балла.'; if(near(x,T/k)) return s+'меньше верного. −2 балла.' }
+    const d=((String(f.show).match(/^[−-]?[\d\s]*(?:,(\d+))?/)||[])[1]||'').length, u=10**-d;
+    if(f.tol>=0.5*u-1e-9&&Math.abs(x-T)<=f.tol+u+1e-9) return 'Округлено не так, как сказано в задаче. −2 балла.' }
+  return null }
+function fxGrade(t){ const v0=parseAns(t.fields[0].raw), f0ok=!!evalField(t.fields[0],t.fields[0].raw).ok;
+  const raws=t.fields.map(f=>String(f.raw??'').trim());
+  /* перепутаны местами: в поле промежуточного — конечный, и наоборот */
+  if(t.fields.length===2&&raws[0]&&raws[1]&&!f0ok&&!evalField(t.fields[1],raws[1]).ok&&evalField(t.fields[1],raws[0]).ok&&evalField(t.fields[0],raws[1]).ok){
+    const tip='Ответы перепутаны местами: промежуточный стоит в поле конечного и наоборот. −1 балл с каждого.';
+    t.res=[{ok:false,tip,pts:4},{ok:false,tip,pts:4}]; t.pts=8; t.ok=false; return t.pts }
+  t.res=t.fields.map((f,j)=>{ const raw=raws[j]; if(!raw) return {ok:null,tip:null,pts:0};
     const r=evalField(f,raw); if(r.ok) return {ok:true,tip:r.tip,pts:5}; const x=parseAns(raw);
-    if(isFinite(x)){ for(const [a,tl] of (f.alt||[])) if(Math.abs(x-a)<=tl+1e-9) return {ok:true,tip:null,pts:5};
-      if(j===1&&isFinite(v0)&&!evalField(t.fields[0],t.fields[0].raw).ok) for(const c of fxCarry(t,v0)) if(isFinite(c)&&Math.abs(x-c)<=Math.max(t.ctol,Math.abs(c)*0.0005)+1e-9&&!(t.ty===7&&c<1&&Math.abs(x-c)>0.0006)) return {ok:true,tip:'Засчитано по Вашему числу из первого шага: ошибка не тянется дальше.',pts:5,carry:true};
+    if(isFinite(x)){ for(const [a,tl] of (f.alt||[])) if(Math.abs(x-a)<=tl+1e-9) return t.ty===7&&!raw.includes('/')?{ok:false,tip:'Не переведено в проценты: записана доля, число в 100 раз меньше верного. −2 балла.',pts:3}:{ok:true,tip:null,pts:5}; // вероятность обыкновенной дробью — полный балл; десятичная (0,111) — не в процентах
+      const carry=j===1&&isFinite(v0)&&!f0ok?fxCarry(t,v0):[];
+      for(const c of carry) if(isFinite(c)&&Math.abs(x-c)<=Math.max(t.ctol,Math.abs(c)*0.0005)+1e-9&&!(t.ty===7&&c<1&&Math.abs(x-c)>0.0006)) return {ok:true,tip:'Засчитано по Вашему числу из первого шага: ошибка не тянется дальше.',pts:5};
       const tol=Math.max(0.5*10**-Math.min(decOf(raw),6),1e-6*Math.abs(x));
-      for(const [a,pp] of (f.part||[])) if(Math.abs(x-a)<=tol+1e-9) return {ok:false,tip:r.tip,pts:pp} }
+      for(const [a] of (f.part||[])) if(Math.abs(x-a)<=tol+1e-9) return {ok:false,tip:r.tip,pts:1}; // ловушка — неверный способ, 1 балл
+      const ded=fxDeduct(f,raw,x,[f.ans,...carry]); if(ded) return {ok:false,tip:ded,pts:3} }
     return {ok:false,tip:r.tip,pts:0} });
   t.pts=t.res.reduce((s,r)=>s+r.pts,0); t.ok=t.pts===10; return t.pts }
 
@@ -2603,7 +2618,7 @@ function setFinal(){ leaveSpecial(); page='final'; cur=null; navRender(); center
       <li>На работу — <b>70 минут</b>. Таймер всё время виден вверху экрана. Калькулятор можно.</li>
       <li>В каждой задаче два шага, за каждый — 5 баллов. Всего — <b>80 баллов</b>.</li>
       <li>Если первый шаг неверный, а второй сделан верно по Вашему числу — второй засчитывается.</li>
-      <li>За некоторые типичные ошибки — часть баллов, и после проверки видно, в чём ошибка.</li>
+      <li>Баллы — как на итоговом экзамене: ошибка с запятой, единицами, процентами, округлением или знаком минус — 3 из 5, ответы перепутаны местами — 4 и 4, типичная ловушка (неверный способ) — 1. После проверки видно, за что сняты баллы.</li>
       <li>Подсказок по ходу работы нет. Когда время выйдет, прозвучит сигнал и будет ещё минута, потом работа проверится сама.</li>
       <li>Если случайно обновить страницу, ответы и таймер сохранятся.</li></ul></section>
     <div><button class="btn primary" id="fxstart">Начать</button></div>`;
