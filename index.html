@@ -2532,7 +2532,7 @@ function fxTasks(dept,P){ const w=EXW[dept], T=[];
   /* 3. подобие k² */
   { let sw,sh,k; do{sw=ri(8,30);sh=ri(10,40);k=pick(P?(P.kh?[1.5,2.5,3.5]:[2,3,4,5,6]):[2,2.5,3,4,5,6])}while(sw===sh||!isInt(sw*k)||sw*k>200); const W=sw*k, tp=pick([100,120,150,200]), price=r2(tp*k*k,2);
     T.push({ty:3,p:{tp},ctol:1,title:w.t3[0],topic:'подобие, k²',
-     q:`Эскиз ${w.t3[1]} — ${sw} см × ${sh} см, его пробная печать стоит ${tp} сом. ${w.t3[2]} ${F(W,0)} см с теми же пропорциями. Цена печати пропорциональна площади. Найдите k. Сколько стоит печать?`,
+     q:`Эскиз ${w.t3[1]}: ширина ${sw} см, высота ${sh} см. Его пробная печать стоит ${tp} сом. ${w.t3[2]} ${F(W,0)} см с теми же пропорциями. Цена печати пропорциональна площади. Найдите k. Сколько стоит печать?`,
      fields:[num('k',k,{show:F(k,2),traps:[[sw/W,'k = новый размер : эскиз, а не наоборот.'],[W-sw,'k — во сколько раз больше, а не на сколько.']]}),
        num('цена, сом',price,{show:F(price,0),tol:0.5,part:[[tp*k,0]],traps:[[tp*k,'Цена × k вместо k²: площадь растёт в k² раз.'],[tp*2*k,'Не 2k, а k² = k · k.']]})],
      sol:[`k = ${F(W,0)} : ${sw} = ${F(k,2)}`,`${tp} × ${F(k,2)}² = ${tp} × ${F(k*k,2)} = ${F(price,0)} сом`]}) }
@@ -2585,10 +2585,11 @@ function fxCarry(t,v){ const p=t.p; switch(t.ty){
 /* баллы — по рубрике итогового экзамена (05.12): верно — 5; ошибка, видная по числу (запятая, единицы/проценты, округление, минус) — 3 (−2);
    ответы перепутаны местами — 4 и 4 (−1 с каждого); ловушка (неверный способ) — 1; прочее неверное — 0. Решения сайт не видит, поэтому «без решения — 3» здесь нет. */
 const FXDED=[[10,'Ошибка с запятой: число в 10 раз '],[100,'Не переведено: единицы или проценты — число в 100 раз '],[1000,'Не переведены единицы: число в 1000 раз '],[2.54,'Не переведены единицы (дюймы ↔ сантиметры): число в 2,54 раза ']];
-function fxDeduct(f,raw,x,targets){ const tr=0.5*10**-Math.min(decOf(raw),6), near=(a,b)=>Math.abs(a-b)<=Math.max(tr,Math.abs(b)*0.002)+1e-9;
+const fxDigits=s=>{ s=String(s).split(' (')[0].replace(/[^\d,.]/g,'').replace('.',','); const [i,d='']=s.split(','); return d?(i+d).replace(/^0+/,'').length:i.replace(/^0+/,'').replace(/0+$/,'').length };
+function fxDeduct(t,f,raw,x,targets){ const few=fxDigits(raw)<Math.min(2,fxDigits(f.show)), tr=0.5*10**-Math.min(decOf(raw),6), near=(a,b)=>a!==0&&Math.abs(a-b)<=(few?Math.abs(b)*0.005:Math.max(Math.abs(b)*0.005,Math.min(tr,Math.abs(b)*0.02)))+1e-9;
   for(const T of targets){ if(!isFinite(T)||T===0) continue;
     if(near(x,-T)) return 'Потерян знак минус. −2 балла.';
-    for(const [k,s] of FXDED){ if(near(x,T*k)) return s+'больше верного. −2 балла.'; if(near(x,T/k)) return s+'меньше верного. −2 балла.' }
+    for(const [k,s] of FXDED){ if(k===2.54&&t.ty!==1) continue; if(near(x,T*k)) return s+'больше верного. −2 балла.'; if(near(x,T/k)) return s+'меньше верного. −2 балла.' }
     const d=((String(f.show).match(/^[−-]?[\d\s]*(?:,(\d+))?/)||[])[1]||'').length, u=10**-d;
     if(f.tol>=0.5*u-1e-9&&Math.abs(x-T)<=f.tol+u+1e-9) return 'Округлено не так, как сказано в задаче. −2 балла.' }
   return null }
@@ -2601,11 +2602,11 @@ function fxGrade(t){ const v0=parseAns(t.fields[0].raw), f0ok=!!evalField(t.fiel
   t.res=t.fields.map((f,j)=>{ const raw=raws[j]; if(!raw) return {ok:null,tip:null,pts:0};
     const r=evalField(f,raw); if(r.ok) return {ok:true,tip:r.tip,pts:5}; const x=parseAns(raw);
     if(isFinite(x)){ for(const [a,tl] of (f.alt||[])) if(Math.abs(x-a)<=tl+1e-9) return t.ty===7&&!raw.includes('/')?{ok:false,tip:'Не переведено в проценты: записана доля, число в 100 раз меньше верного. −2 балла.',pts:3}:{ok:true,tip:null,pts:5}; // вероятность обыкновенной дробью — полный балл; десятичная (0,111) — не в процентах
-      const carry=j===1&&isFinite(v0)&&!f0ok?fxCarry(t,v0):[];
+      const carry=j===1&&isFinite(v0)&&v0!==0&&!f0ok?fxCarry(t,v0):[];
       for(const c of carry) if(isFinite(c)&&Math.abs(x-c)<=Math.max(t.ctol,Math.abs(c)*0.0005)+1e-9&&!(t.ty===7&&c<1&&Math.abs(x-c)>0.0006)) return {ok:true,tip:'Засчитано по Вашему числу из первого шага: ошибка не тянется дальше.',pts:5};
       const tol=Math.max(0.5*10**-Math.min(decOf(raw),6),1e-6*Math.abs(x));
       for(const [a] of (f.part||[])) if(Math.abs(x-a)<=tol+1e-9) return {ok:false,tip:r.tip,pts:1}; // ловушка — неверный способ, 1 балл
-      const ded=fxDeduct(f,raw,x,[f.ans,...carry]); if(ded) return {ok:false,tip:ded,pts:3} }
+      const ded=fxDeduct(t,f,raw,x,[f.ans]); if(ded) return {ok:false,tip:ded,pts:3} }
     return {ok:false,tip:r.tip,pts:0} });
   t.pts=t.res.reduce((s,r)=>s+r.pts,0); t.ok=t.pts===10; return t.pts }
 
