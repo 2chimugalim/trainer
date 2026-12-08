@@ -381,6 +381,7 @@ a.lnk{color:var(--ink)}
 .pgw .pwork{min-width:180px}
 .pvno{margin-left:auto;font-size:1.3em;font-weight:700;border:2px solid var(--ink);border-radius:4px;padding:1px 10px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pblank{margin-top:6px}
+.pans{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-end;margin-top:6px;font-size:.86em}.pans>span{display:flex;align-items:flex-end;gap:6px;flex:1 1 40%}.pans .pline{flex:1 1 auto;min-width:25mm;width:auto}
 .pbrow{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1fr);gap:6px 16px;align-items:end;border-top:1px solid var(--line);padding:9px 0}
 .pbrow>b{font-size:1.15em;align-self:center}
 .pbl{display:block;font-size:.8em;color:var(--muted);margin-bottom:3px}
@@ -589,7 +590,7 @@ header.top .brand,header.top .tools{position:relative;z-index:16} /* назва�
 <nav class="topics" id="nav" aria-label="Темы"></nav>
 <main id="main"><noscript><p class="lead">Для работы тренажёра нужен JavaScript. Включите его в настройках браузера или откройте сайт в другом браузере.</p></noscript></main>
 <div id="buddy" aria-hidden="true"><div class="say" id="buddysay"></div></div>
-<footer><p class="fbline" style="margin:0 0 6px">Нашли ошибку, есть идея или хотите сказать спасибо? <button class="fbpill fbopen" type="button">Напишите мистеру Айдару →</button></p>© 2026 Айдар Маркилов · Математика, 1&nbsp;курс · Compass College · обновлено <span id="upd">07.12.2026</span></footer>
+<footer><p class="fbline" style="margin:0 0 6px">Нашли ошибку, есть идея или хотите сказать спасибо? <button class="fbpill fbopen" type="button">Напишите мистеру Айдару →</button></p>© 2026 Айдар Маркилов · Математика, 1&nbsp;курс · Compass College · обновлено <span id="upd">08.12.2026</span></footer>
 </div>
 
 <script>
@@ -1895,7 +1896,7 @@ function mixResult(){ const tasks=MX; MX=null; const g=gradeTasks(tasks);
     <div class="actions"><button class="btn primary" id="mnew">Новый микс</button><a class="btn" href="#" data-go="home">На главную</a></div>`;
   bindGo($('#main')); $('#mnew').onclick=()=>setMix(true); window.scrollTo(0,0) }
 /* ---------- печать: шпаргалка формул, бумажный вариант мини-мидтерма и пробный вариант экзамена с ключом ответов ---------- */
-const PR={mode:'cs',ex:true,mist:false,dept:'FD',n:1,fxc:{FD:1},pc:'',key:false,sol:false,same:true,roll:true,fxt:'tr',r8:false,vars:null};
+const PR={mode:'cs',ex:true,mist:false,dept:'FD',n:1,fxc:{FD:1},pc:'',key:false,sol:false,same:true,roll:true,fxt:'tr',r8:false,blank:true,vars:null};
 const plogo=()=>{const l=document.querySelector('header .logo');return l?`<img class="plogo" src="${l.dataset.orig||l.src}" alt="Compass College">`:''};
 /* логотип в шапке — фисташковый (#ACB948), одинаковый в светлой и тёмной теме.
    Исходный чёрный PNG перекрашиваем на холсте; чёрный оригинал остаётся для печатных листов */
@@ -1964,10 +1965,10 @@ function sheetTitle(v,w,verb){
   <h3 class="ptsec">Как устроен экзамен</h3>
   <ul class="ptlist"><li>Вы — ${w.who}. ${w.client} ${verb} ${w.what}. Восемь задач, в каждой один вопрос и промежуточный ответ к нему: за промежуточный ответ — 5 баллов, за ответ на вопрос — ещё 5.</li>
   <li>Время — 70 минут. Можно: калькулятор, ваш рукописный лист-допуск A5. Нельзя: смартфон, тетрадь, наушники, смарт-часы.</li>
-  <li>Решение пишите в поле под задачей, ответы перенесите в бланк ответов (последний лист).</li>
+  <li>${PR.blank!==false?'Решение пишите в поле под задачей, ответы перенесите в бланк ответов (последний лист).':'Решение пишите в поле под задачей, ответы — в строки «Ответы» под ним.'}</li>
   <li>Верный ответ с решением — 5 баллов, без решения — 3 балла. За попытку, даже неверную, — 1 балл.</li>
   <li>Задачи не зависят друг от друга. Если задача не получилась — переходите к следующей.</li>
-  <li>Округляйте так, как сказано в задаче. В бланк — только число, без единиц.</li></ul>
+  <li>Округляйте так, как сказано в задаче. В ${PR.blank!==false?'бланк':'ответ'} — только число, без единиц.</li></ul>
   <div class="ptbot"><h3 class="ptsec">Баллы (заполняет преподаватель)</h3>
   <table class="ptscore"><colgroup><col class="c0"><col class="c1"><col class="c2">${n8.map(()=>'<col>').join('')}<col class="c3"></colgroup>
    <tr class="ph1"><th rowspan="2"></th><th rowspan="2">Допуск</th><th rowspan="2">Домашний<br>вариант</th><th colspan="8">Задачи</th><th rowspan="2" class="tot">Итого</th></tr>
@@ -1980,17 +1981,18 @@ function sheetTitle(v,w,verb){
    Имени на листах нет: у каждого свой номер варианта, а кто какой номер получил — знает только преподаватель */
 function sheetFx(v){ const w=EXW[v.dept], verb=/^Ателье/.test(w.client)?'заказало':/^Сеть/.test(w.client)?'заказала':'заказал', fin=PR.fxt==='fin';
   const pn=n=>fin?`<div class="pnum">${n}</div>`:''; // итоговый: титульный лист без номера, дальше 2, 3, 4
-  const work='<div class="pwork"></div>';
-  const tk=t=>`<div class="ptask pfx"><div class="pq"><b>${t.no}. ${t.title}.</b> ${nbr(t.q)}</div>${/class="plot"/.test(t.extra||'')?`<div class="pgw">${t.extra}${work}</div>`:(t.extra||'')+work}</div>`;
+  const work='<div class="pwork"></div>', bl=PR.blank!==false;
+  const ans=t=>bl?'':`<div class="pans"><b>Ответы.</b>${t.fields.map(f=>`<span>${f.label}<span class="pline"></span></span>`).join('')}</div>`;
+  const tk=t=>`<div class="ptask pfx"><div class="pq"><b>${t.no}. ${t.title}.</b> ${nbr(t.q)}</div>${/class="plot"/.test(t.extra||'')?`<div class="pgw">${t.extra}${work}</div>`:(t.extra||'')+work}${ans(t)}</div>`;
   const cells='<span class="pcells">'+'<i></i>'.repeat(8)+'</span>';
   return `${fin?sheetTitle(v,w,verb):''}<div class="ppage pfxp">${phead(FXN()+' · вариант '+v.no,'Математика · 1 курс · департамент '+v.dept+' · 70 минут · 8 задач по 10 баллов',fin?'':'Дата:<span class="pline"></span>')}
-    ${fin?'':`<p class="prule">Вы — ${w.who}. ${w.client} ${verb} ${w.what}. В каждой задаче два ответа, по 5 баллов. Решение пишите в поле под задачей. Ответы перенесите в бланк ответов (последний лист) — проверяется бланк.</p>`}
+    ${fin?'':`<p class="prule">Вы — ${w.who}. ${w.client} ${verb} ${w.what}. В каждой задаче два ответа, по 5 баллов. ${bl?'Решение пишите в поле под задачей. Ответы перенесите в бланк ответов (последний лист) — проверяется бланк.':'Решение пишите в поле под задачей, ответы — в строки «Ответы» под ним. Только число, без единиц.'}</p>`}
     ${v.tasks.slice(0,4).map(tk).join('')}${pn(2)}</div>
    <div class="ppage pfxp"><div class="pmini">${FXN()} · вариант ${v.no}</div>
     ${v.tasks.slice(4).map(tk).join('')}${pn(3)}</div>
-   <div class="ppage pfxp">${phead('Бланк ответов',FXN()+' · департамент '+v.dept,`<span class="pvno">№ ${v.no}</span>`)}
+${bl?`   <div class="ppage pfxp">${phead('Бланк ответов',FXN()+' · департамент '+v.dept,`<span class="pvno">№ ${v.no}</span>`)}
     <p class="prule">Одна клетка — одна цифра, запятая или знак минус. Пишите с первой клетки, без единиц. Дробь — через косую черту: 1&#47;8. Исправление — зачеркните клетки и напишите ответ рядом.</p>
-    <div class="pblank">${v.tasks.map(t=>`<div class="pbrow"><b>${t.no}</b>${t.fields.map((f,i)=>`<div><span class="pbl">${t.ty!==6&&t.fields.length===2?`<span class="pbk">${i?'конечный ответ':'промежуточный ответ'}</span> · `:''}${f.label}</span>${cells}</div>`).join('')}</div>`).join('')}</div>${pn(4)}</div>` }
+    <div class="pblank">${v.tasks.map(t=>`<div class="pbrow"><b>${t.no}</b>${t.fields.map((f,i)=>`<div><span class="pbl">${t.ty!==6&&t.fields.length===2?`<span class="pbk">${i?'конечный ответ':'промежуточный ответ'}</span> · `:''}${f.label}</span>${cells}</div>`).join('')}</div>`).join('')}</div>${pn(4)}</div>`:''}` }
 /* ведомость выдачи: номер варианта → креатор. Остаётся у преподавателя, не сканируется — на листах экзамена имён нет */
 /* надпись на листах пробного варианта: тренировочный или итоговый экзамен (Айдар печатает здесь и настоящие экзаменационные варианты) */
 const FXN=()=>PR.fxt==='fin'?'Итоговый экзамен':'Тренировочный экзамен';
@@ -2081,7 +2083,7 @@ function renderPrint(){
         <p class="fnote" style="margin:0">Смешанная мат. группа — отметьте несколько департаментов и число вариантов для каждого.</p>
         <div class="popts">${fxCounts().map(([d,n])=>`<label class="pchk">${fxCounts().length>1?d:'Вариантов'}: <select data-fd="${d}">${opt(n)}</select></label>`).join('')}${chk('fkey',PR.key,'ключ ответов')}${chk('fsol',PR.sol,'решения в ключе')}</div>
         <div class="popts"><label class="pchk">Надпись на листах: <select id="fxt"><option value="tr"${PR.fxt!=='fin'?' selected':''}>Тренировочный экзамен</option><option value="fin"${PR.fxt==='fin'?' selected':''}>Итоговый экзамен</option></select></label></div>
-        <div class="popts">${chk('fsame',PR.same,'одинаковый профиль сложности')}${chk('froll',PR.roll,'ведомость выдачи')}</div>
+        <div class="popts">${chk('fsame',PR.same,'одинаковый профиль сложности')}${chk('froll',PR.roll,'ведомость выдачи')}${chk('fblank',PR.blank,'бланк ответов')}</div>
         ${PR.same?`<div class="popts"><label class="pchk">Код профиля: <input id="fpc" inputmode="numeric" maxlength="4" value="${PR.pc}" style="width:4.5em;font:inherit;font-weight:700;padding:2px 6px"></label><button type="button" class="btn" id="fpcnew" style="padding:4px 12px">Другой профиль</button></div><div class="popts">${chk('fr8',PR.r8,'задача 8 — случайная: рост или спад, прогноз на 4–7 месяцев')}</div>
         <p class="fnote" style="margin:0">Тот же код у другой группы — тот же профиль сложности.</p>`:''}`;
   const vopts=(x,on)=>`<div class="depts" id="${x}dept">${DEPTS.map(d=>deptBtn(d,on&&PR.dept===d)).join('')}</div>
@@ -2125,6 +2127,7 @@ function renderPrint(){
   $('#fsame').onchange=e=>set({mode:'fx',same:e.target.checked,vars:null});
   $('#fxt').onchange=e=>set({mode:'fx',fxt:e.target.value});
   $('#froll').onchange=e=>set({mode:'fx',roll:e.target.checked});
+  $('#fblank').onchange=e=>set({mode:'fx',blank:e.target.checked});
 }
 
 /* ---------- обратная связь: сообщение уходит в Google Форму → Google Таблицу ---------- */
