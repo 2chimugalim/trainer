@@ -381,8 +381,6 @@ a.lnk{color:var(--ink)}
 .pgw .pwork{min-width:180px}
 .pvno{margin-left:auto;font-size:1.3em;font-weight:700;border:2px solid var(--ink);border-radius:4px;padding:1px 10px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pblank{margin-top:6px}
-.rvhead{display:flex;gap:16px;align-items:flex-start}.rvme{flex:0 0 96px;width:96px}
-@media (max-width:480px){.rvme{flex-basis:64px;width:64px}}
 .pans{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-end;margin-top:6px;font-size:.86em}.pans>span{display:flex;align-items:flex-end;gap:6px;flex:1 1 40%}.pans .pline{flex:1 1 auto;min-width:25mm;width:auto}
 .pbrow{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1fr);gap:6px 16px;align-items:end;border-top:1px solid var(--line);padding:9px 0}
 .pbrow>b{font-size:1.15em;align-self:center}
@@ -2779,24 +2777,27 @@ document.addEventListener('click',e=>{if(e.target.closest('.fbopen'))feedback()}
 /* ---------- отзыв о курсе (10.12): окно при открытии сайта, ответы — в отдельную Google Форму ----------
    Показ: пока отзыв не отправлен с этого браузера; «Позже» — снова не раньше чем через сутки; не во время экзамена и мини-мидтерма, не на печати.
    Пока RV_URL пустой (форма не привязана), окно не показывается. */
-const RV_URL='https://docs.google.com/forms/d/e/1FAIpQLSfCeXvyL9uYyXzBenNrGQqs0ufkH8dK2PMT6fnfxfjmFHQymA/formResponse', RV_F={rate:'entry.1960122845',msg:'entry.690429816',book:'entry.991023655',name:'entry.1678601004',device:'entry.631041645'}, RV_KEY='trainer-review';
+const RV_GROUPS=['ID-29','GD-29','VMA-29','FD-29','ITB-29','VMF-29'];
+const RV_URL='https://docs.google.com/forms/d/e/1FAIpQLSfCeXvyL9uYyXzBenNrGQqs0ufkH8dK2PMT6fnfxfjmFHQymA/formResponse', RV_F={group:'entry.1970708893',rate:'entry.1960122845',msg:'entry.690429816',book:'entry.991023655',name:'entry.1678601004',device:'entry.631041645'}, RV_KEY='trainer-review';
 function review(){ let rate='', book='';
-  const m=modal(`<div class="rvhead"><div class="rvme">${buddySVG('hello')}</div><div><h3 style="margin-top:0">Привет, креатор!</h3><p style="margin:4px 0 0">Это мистер Айдар. Семестр подходит к концу, и мне очень нужен Ваш честный отзыв о курсе: что было полезно, что трудно, что изменить.</p></div></div>
+  const m=modal(`<h3>Привет, креатор!</h3><p style="margin:4px 0 0">Это мистер Айдар. Я создаю учебник по математике для креаторов Compass College — для будущих первокурсников. Мне нужны Ваши отзывы о курсе: самые конструктивные войдут в учебник. Только с Вашего разрешения.</p>
     <div class="fbform" style="margin-top:10px">
-    <div><label>Оцените курс от 1 до 10</label><div class="depts" id="rvrate" style="margin-top:6px">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('')}</div></div>
-    <div><label for="rvmsg">Ваш отзыв</label><textarea id="rvmsg" maxlength="5000" placeholder="Пишите как есть" style="min-height:130px"></textarea></div>
-    <p class="fnote" style="margin:0"><b>Про учебник.</b> Я создаю учебник по математике для креаторов Compass College, и самые конструктивные отзывы войдут в учебник — только с Вашего разрешения.</p>
+    <div><label for="rvmsg">Ваше мнение о курсе</label><textarea id="rvmsg" maxlength="5000" placeholder="Поделитесь Вашим честным мнением о курсе «Математика», который ведет мистер Айдар" style="min-height:140px"></textarea></div>
     <div><label>Можно взять Ваш отзыв в учебник?</label><div class="depts" id="rvbook" style="margin-top:6px">${['Да, с моим именем','Да, без имени','Нет'].map(x=>`<button type="button" data-v="${x}">${x}</button>`).join('')}</div></div>
+    <div><label for="rvgroup">Ваша группа</label><select id="rvgroup" style="display:block;margin-top:6px;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"><option value="">— выберите —</option>${RV_GROUPS.map(g=>`<option>${g}</option>`).join('')}</select></div>
     <div><label for="rvname">Фамилия и имя <span style="font-weight:400;color:var(--muted)">(необязательно)</span></label><input id="rvname" maxlength="100" autocomplete="name"></div>
+    <div><label>Оцените курс от 1 до 10 <span style="font-weight:400;color:var(--muted)">(необязательно)</span></label><div class="depts" id="rvrate" style="margin-top:6px">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('')}</div></div>
     <p class="err-" id="rverr"></p></div>`,
     [['Позже','',c=>{store(RV_KEY,{later:Date.now()});c()}],['Отправить','primary',async(c,box,btn)=>{
-      const msg=box.querySelector('#rvmsg').value.trim(), name=box.querySelector('#rvname').value.trim(), err=box.querySelector('#rverr');
-      if(!rate&&msg.length<3){err.textContent='Поставьте оценку или напишите отзыв.';return}
-      if(book==='Да, с моим именем'&&!name){err.textContent='Чтобы взять отзыв с Вашим именем, впишите фамилию и имя.';return}
+      const msg=box.querySelector('#rvmsg').value.trim(), grp=box.querySelector('#rvgroup').value, nm=box.querySelector('#rvname').value.trim(), err=box.querySelector('#rverr');
+      const name=RV_F.group?nm:[nm,grp].filter(Boolean).join(' · '); // пока в форме нет вопроса «Группа» — группа идёт вместе с именем
+      if(msg.length<10){err.textContent='Напишите, пожалуйста, Ваше мнение о курсе — хотя бы пару предложений.';return}
+      if(!grp){err.textContent='Выберите Вашу группу.';return}
+      if(book==='Да, с моим именем'&&!nm){err.textContent='Чтобы взять отзыв с Вашим именем, впишите фамилию и имя.';return}
       btn.disabled=true; btn.textContent='Отправляем…'; err.textContent='';
-      const body=new URLSearchParams({[RV_F.rate]:rate,[RV_F.msg]:msg,[RV_F.book]:book||'не указано',[RV_F.name]:name,[RV_F.device]:fbDevice()});
+      const body=new URLSearchParams({...(RV_F.group?{[RV_F.group]:grp}:{}),[RV_F.rate]:rate,[RV_F.msg]:msg,[RV_F.book]:book||'не указано',[RV_F.name]:name,[RV_F.device]:fbDevice()});
       try{ await fetch(RV_URL,{method:'POST',mode:'no-cors',body}); store(RV_KEY,{sent:Date.now()});
-        c(); modal('<h3>Спасибо!</h3><p>Отзыв отправлен. Это окно больше не появится.</p>',[['Закрыть','primary',c2=>c2()]]) }
+        c(); modal('<h3>Спасибо!</h3><p>Отзыв отправлен.</p><p>В этом браузере на этом устройстве окно больше не появится. Если откроете сайт на другом телефоне или компьютере, в другом браузере или после очистки истории, окно может показаться снова. Второй раз отправлять отзыв не нужно — просто закройте окно.</p>',[['Закрыть','primary',c2=>c2()]]) }
       catch(e){ btn.disabled=false; btn.textContent='Отправить'; err.textContent='Не удалось отправить. Проверьте интернет и попробуйте ещё раз.' } }]]);
   const pickOne=(id,set)=>m.querySelector(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);[...b.parentElement.children].forEach(x=>x.classList.toggle('sel',x===b))};
   pickOne('#rvrate',v=>rate=v); pickOne('#rvbook',v=>book=v) }
