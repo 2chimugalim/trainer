@@ -381,6 +381,8 @@ a.lnk{color:var(--ink)}
 .pgw .pwork{min-width:180px}
 .pvno{margin-left:auto;font-size:1.3em;font-weight:700;border:2px solid var(--ink);border-radius:4px;padding:1px 10px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pblank{margin-top:6px}
+.rvhead{display:flex;gap:16px;align-items:flex-start}.rvme{flex:0 0 96px;width:96px}
+@media (max-width:480px){.rvme{flex-basis:64px;width:64px}}
 .pans{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-end;margin-top:6px;font-size:.86em}.pans>span{display:flex;align-items:flex-end;gap:6px;flex:1 1 40%}.pans .pline{flex:1 1 auto;min-width:25mm;width:auto}
 .pbrow{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,1fr);gap:6px 16px;align-items:end;border-top:1px solid var(--line);padding:9px 0}
 .pbrow>b{font-size:1.15em;align-self:center}
@@ -2774,6 +2776,35 @@ function feedback(){ let type='';
   m.querySelector('#fbtype').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;[...b.parentElement.children].forEach(x=>x.classList.toggle('sel',x===b))};
   m.querySelector('#fbmsg').focus() }
 document.addEventListener('click',e=>{if(e.target.closest('.fbopen'))feedback()});
+/* ---------- отзыв о курсе (10.12): окно при открытии сайта, ответы — в отдельную Google Форму ----------
+   Показ: пока отзыв не отправлен с этого браузера; «Позже» — снова не раньше чем через сутки; не во время экзамена и мини-мидтерма, не на печати.
+   Пока RV_URL пустой (форма не привязана), окно не показывается. */
+const RV_URL='https://docs.google.com/forms/d/e/1FAIpQLSfCeXvyL9uYyXzBenNrGQqs0ufkH8dK2PMT6fnfxfjmFHQymA/formResponse', RV_F={rate:'entry.1960122845',msg:'entry.690429816',book:'entry.991023655',name:'entry.1678601004',device:'entry.631041645'}, RV_KEY='trainer-review';
+function review(){ let rate='', book='';
+  const m=modal(`<div class="rvhead"><div class="rvme">${buddySVG('hello')}</div><div><h3 style="margin-top:0">Привет, креатор!</h3><p style="margin:4px 0 0">Это мистер Айдар. Семестр подходит к концу, и мне очень нужен Ваш честный отзыв о курсе: что было полезно, что трудно, что изменить.</p></div></div>
+    <div class="fbform" style="margin-top:10px">
+    <div><label>Оцените курс от 1 до 10</label><div class="depts" id="rvrate" style="margin-top:6px">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-v="${n}">${n}</button>`).join('')}</div></div>
+    <div><label for="rvmsg">Ваш отзыв</label><textarea id="rvmsg" maxlength="5000" placeholder="Пишите как есть" style="min-height:130px"></textarea></div>
+    <p class="fnote" style="margin:0"><b>Про учебник.</b> Я создаю учебник по математике для креаторов Compass College, и самые конструктивные отзывы войдут в учебник — только с Вашего разрешения.</p>
+    <div><label>Можно взять Ваш отзыв в учебник?</label><div class="depts" id="rvbook" style="margin-top:6px">${['Да, с моим именем','Да, без имени','Нет'].map(x=>`<button type="button" data-v="${x}">${x}</button>`).join('')}</div></div>
+    <div><label for="rvname">Фамилия и имя <span style="font-weight:400;color:var(--muted)">(необязательно)</span></label><input id="rvname" maxlength="100" autocomplete="name"></div>
+    <p class="err-" id="rverr"></p></div>`,
+    [['Позже','',c=>{store(RV_KEY,{later:Date.now()});c()}],['Отправить','primary',async(c,box,btn)=>{
+      const msg=box.querySelector('#rvmsg').value.trim(), name=box.querySelector('#rvname').value.trim(), err=box.querySelector('#rverr');
+      if(!rate&&msg.length<3){err.textContent='Поставьте оценку или напишите отзыв.';return}
+      if(book==='Да, с моим именем'&&!name){err.textContent='Чтобы взять отзыв с Вашим именем, впишите фамилию и имя.';return}
+      btn.disabled=true; btn.textContent='Отправляем…'; err.textContent='';
+      const body=new URLSearchParams({[RV_F.rate]:rate,[RV_F.msg]:msg,[RV_F.book]:book||'не указано',[RV_F.name]:name,[RV_F.device]:fbDevice()});
+      try{ await fetch(RV_URL,{method:'POST',mode:'no-cors',body}); store(RV_KEY,{sent:Date.now()});
+        c(); modal('<h3>Спасибо!</h3><p>Отзыв отправлен. Это окно больше не появится.</p>',[['Закрыть','primary',c2=>c2()]]) }
+      catch(e){ btn.disabled=false; btn.textContent='Отправить'; err.textContent='Не удалось отправить. Проверьте интернет и попробуйте ещё раз.' } }]]);
+  const pickOne=(id,set)=>m.querySelector(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);[...b.parentElement.children].forEach(x=>x.classList.toggle('sel',x===b))};
+  pickOne('#rvrate',v=>rate=v); pickOne('#rvbook',v=>book=v) }
+function reviewMaybe(){ if(!RV_URL) return; const s=load(RV_KEY)||{};
+  if(s.sent||(s.later&&Date.now()-s.later<864e5)) return;
+  if(document.body.classList.contains('exam-on')||document.body.classList.contains('print-page')||page==='final'||document.querySelector('.modal')) return;
+  review() }
+setTimeout(reviewMaybe,1500);
 /* меню «Темы»: открывается кнопкой, закрывается выбором темы, повторным нажатием, кликом мимо и Esc */
 const tmenu=open=>{const b=$('#tmbtn'),p=$('#tmenu');if(!b||!p)return;if(open==null)open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',open)};
 $('#nav').onclick=e=>{if(e.target.closest('#tmbtn')){tmenu();return}
